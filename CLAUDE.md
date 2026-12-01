@@ -172,7 +172,7 @@ The plan's After Phase 8 · Dashboard depth section says what ships, one PR each
 - Depth tokens first: `--depth` scales every well and lift, with `--shadow-rgb`, `--shadow-k` and `--highlight-k` per theme; `surface-well`, `radius-group`, `radius-ticket`; the well, lift, badge and heading shadows. Never write a shadow's numbers into a component.
 - Containers press in, what you read or tap lifts. Borders stay. Only the pieces the spec names change; Walkthroughs and Equipment change only through shared components.
 - The restaurant's color is data: its acrylic square is mixed from it with `color-mix`, scaled by `--chip-depth`. The panel is a neutral well, not a tint.
-- Both themes are settled, with their own depth dials (light: depth 0.65, heading 0, chip 0.2, badge 0.55; dark: 0.25, 0.6, 0.25, 0.25). A closed restaurant heading swaps its rows' depth (name lifted, count pressed in); open, the name row is pressed in. Check every piece on `/kit` in both themes.
+- Both themes are settled, with their own depth dials (light: depth 0.6, heading 0.4, chip 0.25, badge 0.55; dark: 0.4, 0.6, 0.25, 0.25). A closed restaurant heading swaps its rows' depth (name lifted, count pressed in); open, the name row is pressed in. Check every piece on `/kit` in both themes.
 
 | PR    | Scope |
 | ----- | ----- |

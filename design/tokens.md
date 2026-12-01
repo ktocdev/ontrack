@@ -85,9 +85,9 @@ Added Dec 1, 2026 (`handoff/feedback-dec-1/dashboard-depth.md`, which has every 
 
 | Token | Light | Dark | Used for |
 | --- | --- | --- | --- |
-| `depth` | 0.65 | 0.25 | Scales every well and lift |
-| `heading-depth` | 0 | 0.6 | A restaurant heading's name and count rows (flat in light) |
-| `chip-depth` | 0.2 | 0.25 | The restaurant square's acrylic look |
+| `depth` | 0.6 | 0.4 | Scales every well and lift |
+| `heading-depth` | 0.4 | 0.6 | A restaurant heading's name and count rows |
+| `chip-depth` | 0.25 | 0.25 | The restaurant square's acrylic look |
 | `badge-depth` | 0.55 | 0.25 | The URGENT tag's and status pills' shadow |
 | `shadow-rgb` | `21 32 27` | `0 0 0` | Shadow color |
 | `shadow-k` / `highlight-k` | 0.4 / 8 | 1 / 1 | Shadow and white highlight strength |

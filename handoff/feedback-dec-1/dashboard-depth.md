@@ -12,9 +12,9 @@ One number sets how deep everything is, so the whole app can be dialled up or do
 
 | Token | Dark | Light | Used for |
 | --- | --- | --- | --- |
-| `--depth` | `0.25` | `0.65` | Scales every well and lift below |
-| `--heading-depth` | `0.6` | `0` | Scales a restaurant heading's two rows (flat in light: the swap below carries it) |
-| `--chip-depth` | `0.25` | `0.2` | Scales the restaurant square's acrylic look (negative would press it in) |
+| `--depth` | `0.4` | `0.6` | Scales every well and lift below |
+| `--heading-depth` | `0.6` | `0.4` | Scales a restaurant heading's two rows |
+| `--chip-depth` | `0.25` | `0.25` | Scales the restaurant square's acrylic look (negative would press it in) |
 | `--badge-depth` | `0.25` | `0.55` | Scales the URGENT tag's and status pills' drop shadow |
 | `--shadow-rgb` | `0 0 0` | `21 32 27` | Shadow color (light uses the text color, as `shadow-raised` does) |
 | `--shadow-k` | `1` | `0.4` | Shadow strength per theme |
@@ -78,8 +78,9 @@ Pressed (k < 0, not used yet): `linear-gradient(180deg, color 35k% toward black,
   - A 1px `border` divider, full width (closed only)
   - Count row (closed only): "6 tickets" ("1 ticket") in `text`, 20px semibold, on the left; urgent tickets as a badge at the right end, "1 URGENT" in white on `urgent`, 14px bold, letter-spacing 0.04em, padding 5px 10px, `radius-chip`, `shadow-badge`; no "·". Padding 16px, at least 60px tall, bottom corners `radius-group` − 1. Until OT-187, "6 open"
   - **Closed, the rows swap depth:** the name row lifts and the count row presses in. Name row: `--heading-closed-name-bg` under the `--heading-count-bg` sheen, `--shadow-heading-closed-name`. Count row: `--heading-closed-count-bg`, `--shadow-heading-closed-count`. The panel's border is `--heading-closed-panel-border`
-    - Light: the name row on `bg` with no drop shadow onto the divider; the count row white (`surface`), pressed in like a text field, with a `border` edge on its sides and bottom only (the divider is its top) and a soft 1px inner shadow; the panel's border `#D3D7D2`, `border` 5% toward `text`, so the name row sits on it at 1.3:1 as it does in dark. With `--heading-depth` at 0 in light, the colors and edges carry the swap and the shadows are flat
+    - Light: the name row on `bg` with no drop shadow onto the divider; the count row white (`surface`), pressed in like a text field, with a `border` edge on its sides and bottom only (the divider is its top) and a soft 1px inner shadow; the panel's border `#D3D7D2`, `border` 5% toward `text`, so the name row sits on it at 1.3:1 as it does in dark.
     - Dark: the name row lifted on `surface` with `--shadow-heading-count`; the count row pressed in with `--heading-name-bg` and `--shadow-heading-name`; the panel keeps `border`
+  - **Closed, with urgent tickets:** they show below the count row (as OT-168 built it), on the panel's background with 10px around them and 8px between; the count row's bottom corners stay square
   - **Open:** the divider and the count row are hidden, the name row is pressed in (`--heading-name-bg`, `--shadow-heading-name`), and the tickets follow it on the same background, with no gap above the first ticket and 10px at the sides and bottom; the list's bottom corners are `radius-group` − 1. Tapping the name row closes it
 - **Ticket card** in a panel: `surface` with `border`, `radius-ticket`, `--sheen-lift` and `shadow-lift`, 8px apart, 10px from the panel's sides and bottom. The ID in `font-mono` 12px `text-muted`, the title 16px semibold `text`, the meta line 13px `text-muted`
 - **URGENT tag and status pills:** as now, plus `shadow-badge`
