@@ -290,7 +290,7 @@ class Component extends DCLogic {
         listRadius: '0 0 ' + inner + ' ' + inner,
         listPad: (this.props.ticketList ?? 'Match name row') === 'Match name row' ? '0 10px 10px' : '10px 10px 10px',
         nameShadow: 'inset 0 2px 4px rgba(' + SH + ',' + sa(hd(0.45)) + '), inset 0 1px 1px rgba(' + SH + ',' + sa(hd(0.35)) + ')',
-        countBg: 'linear-gradient(180deg, rgba(255,255,255,' + ha(hd(0.035)) + ') 0%, rgba(255,255,255,' + ha(hd(0.01)) + ') 100%)',
+        countBg: 'linear-gradient(180deg, rgba(255,255,255,' + ha(hd(0.035)) + ') 0%, rgba(255,255,255,' + ha(hd(0.01)) + ') 100%), ' + T.surface,
         countShadow: 'inset 0 1px 0 rgba(255,255,255,' + ha(hd(0.06)) + '), 0 1px 1px rgba(' + SH + ',' + sa(hd(0.25)) + '), 0 2px 5px rgba(' + SH + ',' + sa(hd(0.2)) + ')',
         badgeShadow,
         chipBg: this.chip(r.color, cd).bg,

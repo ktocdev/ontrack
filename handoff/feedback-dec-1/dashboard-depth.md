@@ -53,7 +53,8 @@ One number sets how deep everything is, so the whole app can be dialled up or do
 --shadow-heading-name:
   inset 0 2px 4px rgb(var(--shadow-rgb) / calc(0.45 * var(--heading-depth) * var(--shadow-k))),
   inset 0 1px 1px rgb(var(--shadow-rgb) / calc(0.35 * var(--heading-depth) * var(--shadow-k)));
---heading-count-bg: linear-gradient(180deg, rgb(255 255 255 / min(1, calc(0.035 * var(--heading-depth) * var(--highlight-k)))) 0%, rgb(255 255 255 / min(1, calc(0.01 * var(--heading-depth) * var(--highlight-k)))) 100%);
+/* On var(--surface), like every lifted piece: white in light, a step above the well in dark */
+--heading-count-bg: linear-gradient(180deg, rgb(255 255 255 / min(1, calc(0.035 * var(--heading-depth) * var(--highlight-k)))) 0%, rgb(255 255 255 / min(1, calc(0.01 * var(--heading-depth) * var(--highlight-k)))) 100%), var(--surface);
 --shadow-heading-count:
   inset 0 1px 0 rgb(255 255 255 / min(1, calc(0.06 * var(--heading-depth) * var(--highlight-k)))),
   0 1px 1px rgb(var(--shadow-rgb) / calc(0.25 * var(--heading-depth) * var(--shadow-k))),
@@ -75,7 +76,7 @@ Pressed (k < 0, not used yet): `linear-gradient(180deg, color 35k% toward black,
 - **Restaurant heading,** one button in three parts:
   - Name row: the square at 20px (`radius-chip` 5) and the name at 18px bold in `text-secondary` (line height 1.2, nudged down 2px so it centers on the square), padding 12px 16px, `--heading-name-bg` and `--shadow-heading-name`, top corners `radius-group` − 1. The chevron (26px, 2px stroke, `text-secondary`) is at its right end, pointing down closed and up open
   - A 1px `border` divider, full width
-  - Count row: "6 open" in `text` and "1 urgent" in `urgent`, both 20px semibold, the "·" in `text-secondary`; padding 16px, at least 60px tall, `--heading-count-bg` and `--shadow-heading-count`, bottom corners `radius-group` − 1 while closed
+  - Count row: "6 open" in `text` and "1 urgent" in `urgent`, both 20px semibold, the "·" in `text-secondary`; on `surface` like the ticket cards and the ⋯ button; padding 16px, at least 60px tall, `--heading-count-bg` and `--shadow-heading-count`, bottom corners `radius-group` − 1 while closed
   - Open, the divider and the count row are hidden and the tickets follow the name row on the same pressed-in background (`--heading-name-bg`), with no gap above the first ticket and 10px at the sides and bottom; the list's bottom corners are `radius-group` − 1. Tapping the name row closes it
 - **Ticket card** in a panel: `surface` with `border`, `radius-ticket`, `--sheen-lift` and `shadow-lift`, 8px apart, 10px from the panel's sides and bottom. The ID in `font-mono` 12px `text-muted`, the title 16px semibold `text`, the meta line 13px `text-muted`
 - **URGENT tag and status pills:** as now, plus `shadow-badge`
