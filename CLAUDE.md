@@ -73,7 +73,7 @@ on a phone and matches its PNG, in light and dark mode.
 
 ## Token names
 
-Surfaces `bg`, `surface`, `surface-sunken`, `surface-muted`, `surface-hover`. Borders `border`, `border-strong`, `border-muted`. Text `text`, `text-body`, `text-secondary`, `text-muted`, `text-faint`. Brand `brand` (links, active tab), `brand-fill` / `brand-fill-hover` / `on-brand` (primary buttons), `brand-strong`, `brand-tint`, `brand-tint-soft`, `brand-tint-faint`. Semantic `urgent`, `danger`, `danger-fill`, `info`. Status pills `status-{open,progress,waiting,scheduled,reopened,closed,fixed}-{bg,text}`. Walkthrough progress `progress-good`, `progress-inhouse`, `progress-ticket` (the home's bar and rings); the checklist's picked buttons `choice-{good,inhouse,ticket}-{bg,border,text}`; a quarterly task's how-to video card `video-bg`; a rotation's months `rotation-{1,2,3}-{bg,text}` (A, B, C, then round) and the own-schedule note's `rotation-own-text`. Fonts `font-display` (Archivo), `font-body` (Public Sans), `font-mono` (JetBrains Mono). Sizes `text-11` … `text-30`, plus `text-17`, `text-18`, `text-26`, `text-28`, `text-40` from the boards. Radii `rounded-card` 14, `rounded-input` 12, `rounded-track` 11, `rounded-control` 10, `rounded-segment` 9, `rounded-pill`, `rounded-tag` 6, `rounded-chip` 5, `rounded-square` 3, `rounded-sheet` 22, `rounded-cover` 24. Overlays `bg-scrim`; shadows `shadow-raised`, `shadow-dialog`, `shadow-segment`, `shadow-knob`, `shadow-page`. Spacing `px-screen` (20px), `min-h-tap` (44px), `pt-safe` / `pb-safe`.
+Surfaces `bg`, `surface`, `surface-sunken`, `surface-muted`, `surface-hover`, `surface-well`. Borders `border`, `border-strong`, `border-muted`. Text `text`, `text-body`, `text-secondary`, `text-muted`, `text-faint`. Brand `brand` (links, active tab), `brand-fill` / `brand-fill-hover` / `on-brand` (primary buttons), `brand-strong`, `brand-tint`, `brand-tint-soft`, `brand-tint-faint`. Semantic `urgent`, `danger`, `danger-fill`, `info`. Status pills `status-{open,progress,waiting,scheduled,reopened,closed,fixed}-{bg,text}`. Walkthrough progress `progress-good`, `progress-inhouse`, `progress-ticket` (the home's bar and rings); the checklist's picked buttons `choice-{good,inhouse,ticket}-{bg,border,text}`; a quarterly task's how-to video card `video-bg`; a rotation's months `rotation-{1,2,3}-{bg,text}` (A, B, C, then round) and the own-schedule note's `rotation-own-text`. Fonts `font-display` (Archivo), `font-body` (Public Sans), `font-mono` (JetBrains Mono). Sizes `text-11` … `text-30`, plus `text-17`, `text-18`, `text-26`, `text-28`, `text-40` from the boards. Radii `rounded-card` 14, `rounded-input` 12, `rounded-track` 11, `rounded-control` 10, `rounded-segment` 9, `rounded-pill`, `rounded-tag` 6, `rounded-chip` 5, `rounded-square` 3, `rounded-sheet` 22, `rounded-cover` 24, `rounded-group` 8, `rounded-ticket` 6. Overlays `bg-scrim`; shadows `shadow-raised`, `shadow-dialog`, `shadow-segment`, `shadow-knob`, `shadow-page`. Depth (OT-182): `shadow-well`, `shadow-lift`, `shadow-lift-up`, `shadow-badge`, `shadow-heading-name`, `shadow-heading-count`, with `bg-[image:var(--sheen-lift)]` on a lifted surface; all scaled by `--depth` (and `--heading-depth`, `--chip-depth`, `--badge-depth`). Spacing `px-screen` (20px), `min-h-tap` (44px), `pt-safe` / `pb-safe`.
 
 ## Phone rules
 
@@ -172,7 +172,7 @@ The plan's After Phase 8 · Dashboard depth section says what ships, one PR each
 - Depth tokens first: `--depth` scales every well and lift, with `--shadow-rgb`, `--shadow-k` and `--highlight-k` per theme; `surface-well`, `radius-group`, `radius-ticket`; the well, lift, badge and heading shadows. Never write a shadow's numbers into a component.
 - Containers press in, what you read or tap lifts. Borders stay. Only the pieces the spec names change; Walkthroughs and Equipment change only through shared components.
 - The restaurant's color is data: its acrylic square is mixed from it with `color-mix`, scaled by `--chip-depth`. The panel is a neutral well, not a tint.
-- Light values are derived and waiting on review: check every piece on `/kit` in both themes.
+- Both themes are settled, with their own depth dials (light: depth 0.65, heading 0, chip 0.2, badge 0.55; dark: 0.25, 0.6, 0.25, 0.25). A closed restaurant heading swaps its rows' depth (name lifted, count pressed in); open, the name row is pressed in. Check every piece on `/kit` in both themes.
 
 | PR    | Scope |
 | ----- | ----- |
@@ -182,6 +182,7 @@ The plan's After Phase 8 · Dashboard depth section says what ships, one PR each
 | OT-184 | Lifted ticket cards and badges; Walkthroughs and Equipment checked |
 | OT-185 | Header (greeting, lifted ⋯ and avatar, acrylic grid) and the lifted tab bar |
 | OT-186 | Design system re-synced from `main`; its README's rules |
+| OT-187 | "6 tickets" on a restaurant's count; the Open status renamed Not started |
 
 ## Second round of feedback after Phase 8, for the record
 

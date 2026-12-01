@@ -340,7 +340,7 @@ export function ShapePage() {
       <PageHeader eyebrow="Foundations" title="Shape" source="styles/tokens.css">
         <p>
           Corner radius tells pieces apart: cards are 14, inputs and buttons 12, small controls 10, tags 6. Sheets round
-          only their top corners.
+          only their top corners. On the dashboard a restaurant's panel is 8 and the ticket cards inside it 6.
         </p>
       </PageHeader>
       <Section title="Radii">
@@ -374,9 +374,12 @@ export function ElevationPage() {
     <>
       <PageHeader eyebrow="Foundations" title="Elevation" source="styles/tokens.css">
         <p>
-          OnTrack is mostly flat: cards sit on the screen with a 1px border, not a shadow. Shadows are for what floats
-          over the screen (a toast, a dialog) and for the small lifts inside controls. The shadow color is the text
-          color at low alpha; in dark it turns black and a little stronger.
+          Containers press into the page and what you read or tap lifts off it: a restaurant's panel is a shallow well
+          (shadow-well on surface-well), its ticket cards lift out of it (shadow-lift), and so do the header's buttons
+          and the tab bar. Borders stay; the shadows are added to them. One token, --depth, scales every well and lift,
+          so the whole app can be made flatter or deeper in one place. Shadows also mark what floats over the screen (a
+          toast, a dialog). The shadow color is the text color at low alpha; in dark it turns black and a little
+          stronger.
         </p>
       </PageHeader>
       <Section title="Shadows">
@@ -384,7 +387,10 @@ export function ElevationPage() {
           <div className="grid grid-cols-1 gap-6 py-4 sm:grid-cols-3">
             {shadows.map((t) => (
               <div key={t.name} className="flex flex-col gap-3">
-                <div className="h-20 rounded-card bg-surface" style={{ boxShadow: `var(--${t.name})` }} />
+                <div
+                  className={`h-20 rounded-card ${t.name === 'shadow-well' ? 'bg-surface-well' : 'bg-surface'}`}
+                  style={{ boxShadow: `var(--${t.name})` }}
+                />
                 <span className="font-mono text-12 font-medium">shadow-{t.name.replace('shadow-', '')}</span>
                 <span className="text-12 text-text-muted">{t.note}</span>
               </div>

@@ -48,7 +48,19 @@ export function parseDecls(body: string): Decl[] {
   const out: Decl[] = []
   let group = 'Other'
   let inComment = false
-  for (const line of body.split('\n')) {
+  // Prettier wraps a long value (the depth shadows) over several lines: join them into one.
+  let pending: string | null = null
+  for (const raw of body.split('\n')) {
+    let line = raw
+    if (pending !== null) {
+      pending += ' ' + line.trim()
+      if (!/;\s*(\/\*.*\*\/)?\s*$/.test(line)) continue
+      line = pending.replace(/\(\s+/g, '(').replace(/\s+\)/g, ')')
+      pending = null
+    } else if (/^\s*--[\w-]+:/.test(line) && !/;\s*(\/\*.*\*\/)?\s*$/.test(line)) {
+      pending = line
+      continue
+    }
     if (inComment) {
       if (line.includes('*/')) inComment = false
       continue

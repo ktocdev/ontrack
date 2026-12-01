@@ -160,6 +160,7 @@ const SECTIONS = {
   restaurants: 'Restaurant names',
   avatars: 'Avatars',
   cards: 'Cards and rows',
+  depth: 'Depth',
   figures: 'Figures, months and read-only',
   walkthrough: 'Walkthrough progress',
   checklist: 'Walkthrough checklist',
@@ -787,6 +788,38 @@ export function KitPage() {
                 spend="$2,140"
                 phone="(773) 555-0133"
               />
+            </Section>
+
+            <Section id="depth">
+              <SectionLabel>A well with a lifted card (shadow-well, shadow-lift)</SectionLabel>
+              <div className="flex flex-col gap-2 rounded-group border border-border bg-surface-well p-2.5 shadow-well">
+                <div className="flex flex-col gap-1.5 rounded-ticket border border-border bg-surface bg-[image:var(--sheen-lift)] p-3.5 shadow-lift">
+                  <span className="font-mono text-12 font-medium text-text-muted">OT-1042</span>
+                  <span className="text-16 font-semibold">Walk-in cooler not holding temp</span>
+                </div>
+              </div>
+              <SectionLabel>A heading's rows (heading-name-bg, heading-count-bg)</SectionLabel>
+              <div className="flex flex-col overflow-hidden rounded-group border border-border bg-surface-well shadow-well">
+                <div className="bg-[color:var(--heading-name-bg)] px-4 py-3 text-18 font-bold text-text-secondary shadow-heading-name">
+                  Pressed in
+                </div>
+                <div className="h-px bg-border" />
+                <div className="bg-surface bg-[image:var(--heading-count-bg)] px-4 py-4 text-20 font-semibold shadow-heading-count">
+                  Lifted
+                </div>
+              </div>
+              <SectionLabel>Lifted, pressed and a badge (shadow-lift, shadow-well, shadow-badge)</SectionLabel>
+              <div className="flex items-center gap-3">
+                <span className="flex h-12 min-w-12 items-center justify-center rounded-input border border-border bg-surface bg-[image:var(--sheen-lift)] px-3 text-12 shadow-lift">
+                  Lifted
+                </span>
+                <span className="flex h-12 min-w-12 items-center justify-center rounded-input border border-border bg-surface-well px-3 text-12 shadow-well">
+                  Pressed
+                </span>
+                <span className="rounded-chip bg-urgent px-[7px] py-1 text-11 font-bold text-white shadow-badge">
+                  URGENT
+                </span>
+              </div>
             </Section>
 
             <Section id="figures">

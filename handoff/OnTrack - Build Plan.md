@@ -28,7 +28,7 @@ Each phase lists what it ships, the screens it covers from the design, the backe
 | 7 · Leadership, Admin tickets and imports | Done, except the real-iPhone checks and a try on the live app with the group's real contractor spreadsheet (Nov 19, 2026) | OT-140 plan update, then OT-141 to OT-155 (see Phase 7) |
 | 8 · Desktop layouts | Done, except a try on a real tablet and laptop on the live app (Nov 20, 2026) | OT-156 plan update, then OT-157 to OT-164 (see Phase 8); offline and the rest moved to Later |
 | From feedback after Phase 8 | Built (Nov 23, 2026), waiting on a try on the live app | OT-165 plan update, then OT-166 to OT-170: email subjects, ask for equipment, the dashboard at a glance, leadership files tickets (see After Phase 8) |
-| Dashboard depth | Planned (Dec 1, 2026); light values waiting on review | OT-181 plan update, then OT-182 to OT-186: depth tokens, the restaurant heading, lifted cards and badges, header and tab bar, the design system re-synced (see After Phase 8 · Dashboard depth) |
+| Dashboard depth | Planned (Dec 1, 2026); both themes settled | OT-181 plan update, then OT-182 to OT-186: depth tokens, the restaurant heading, lifted cards and badges, header and tab bar, the design system re-synced (see After Phase 8 · Dashboard depth) |
 
 Phase 0 notes:
 
@@ -869,12 +869,13 @@ Notes from trying OT-165 to OT-170 with the ops manager. The pictures are in `ha
 
 ## After Phase 8 · Dashboard depth (Dec 1, 2026)
 
-A design round on the Ops dashboard, worked out on the canvas (https://claude.ai/artifact/WeimYN3Pvw6TAdoxMx12pB) with the design system's tokens. The spec, with every value, is `handoff/feedback-dec-1/dashboard-depth.md`; the concept is `dashboard-depth.dc.html` beside it. Unlike the Nov 24 concepts, these values are meant to be matched. Dark is settled; light was derived from the system's light tokens and waits on review, so each piece is checked on `/kit` in both themes before a screen uses it.
+A design round on the Ops dashboard, worked out on the canvas (https://claude.ai/artifact/WeimYN3Pvw6TAdoxMx12pB) with the design system's tokens. The spec, with every value, is `handoff/feedback-dec-1/dashboard-depth.md`; the concept is `dashboard-depth.dc.html` beside it. Unlike the Nov 24 concepts, these values are meant to be matched. Both themes are settled, each with its own depth values, so each piece is checked on `/kit` in both themes before a screen uses it.
 
 - **Depth.** Containers sit pressed into the page and what you read or tap sits raised: a restaurant's panel is a shallow well, its ticket cards lift out of it, and the header's buttons and the tab bar lift too. This replaces "borders, not shadows" in `design/tokens.md`; borders stay. One token, `--depth`, scales every well and lift, with per-theme shadow color and strength, so the look can be dialled later without touching a component
-- **Restaurant heading.** One button in three parts: a pressed-in name row (the restaurant's square at 20px with an acrylic look, the name at 18px in `text-secondary`, the chevron at its end), a full-width divider, and a lifted count row ("6 open · 1 urgent" at 20px, the count in `text`). Open, the divider and the counts hide and the tickets follow the name. The panel is a neutral well (`surface-well`); the restaurant's color is its square only, so OT-172's tint is no longer the default. New `radius-group` (8) and `radius-ticket` (6) for the panel and its cards; every other card keeps `radius-card`
+- **Restaurant heading.** One button in three parts: the name row (the restaurant's square at 20px with an acrylic look, the name at 18px in `text-secondary`, the chevron at its end), a full-width divider, and the count row ("6 tickets" at 20px in `text`, urgent ones as an URGENT badge at its right end). Closed, the name row lifts and the count row presses in; open, the divider and the counts hide, the name row presses in and the tickets follow it on its background. The panel is a neutral well (`surface-well`); the restaurant's color is its square only, so OT-172's tint is no longer the default. New `radius-group` (8) and `radius-ticket` (6) for the panel and its cards; every other card keeps `radius-card`
 - **Lifted cards and badges.** Ticket cards take `shadow-lift` and a faint sheen; the URGENT tag and every status pill take `shadow-badge`. These are shared components, so Walkthroughs and Equipment pick them up where they use them, and nothing else there changes in this round
 - **Header and tab bar.** The dashboard greets the person by first name (`type-h1`) in place of "Dashboard"; the ⋯ button and the avatar lift, and ⋯ presses in while its menu is open; the All restaurants grid takes the acrylic squares; the tab bar lifts above the list
+- **Words (added Dec 1, 2026).** A restaurant's count says what it counts: "6 tickets" ("1 ticket"), not "6 open", since it holds every ticket that isn't closed, whatever its status. The Open status, which means no one has started on it, is renamed Not started wherever a status pill or status choice shows it, so "open" no longer means two things. The app's other uses of open for not closed (Open tickets, the Closed tab, leadership's Open card) stay. Tried on the canvas as the Count word option. The restaurant picker's label becomes "All Restaurants", in title case: the one exception to sentence case, and the design system's README says so
 - **Still open.** A shape behind the header (Arc or Bands on the canvas's Shortlist page) is decided later. Once merged, the design system is re-synced from `main` so its tokens and README match
 
 **Pull requests**
@@ -887,6 +888,7 @@ A design round on the Ops dashboard, worked out on the canvas (https://claude.ai
 | OT-184 | Lifted ticket cards (`radius-ticket` inside a panel) and badges; Walkthroughs and Equipment checked in both themes |
 | OT-185 | Header and tab bar: the greeting, the lifted ⋯ (pressed while open) and avatar, the acrylic All restaurants grid, the lifted tab bar |
 | OT-186 | Design system re-synced from `main`; its README's elevation and restaurant-name rules |
+| OT-187 | Words: "6 tickets" on a restaurant's count; the Open status renamed Not started on every pill and status choice; "All Restaurants" in title case; tests that name them |
 
 ## Later
 
