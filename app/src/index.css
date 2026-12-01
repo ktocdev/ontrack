@@ -127,6 +127,54 @@
     }
   }
 }
+/* A restaurant's square, acrylic: raised and a little shiny, mixed from its own color (--sq,
+   data) and scaled by --chip-depth (0 is flat; the pressed-in look below 0 is not used yet). */
+@utility restaurant-square {
+  --k: max(0, var(--chip-depth));
+  background:
+    radial-gradient(
+      90% 60% at 32% 18%,
+      rgb(255 255 255 / calc(0.65 * var(--k))),
+      rgb(255 255 255 / calc(0.12 * var(--k))) 45%,
+      transparent 60%
+    ),
+    linear-gradient(
+      155deg,
+      color-mix(in srgb, white calc(28% * var(--k)), var(--sq)) 0%,
+      var(--sq) 50%,
+      color-mix(in srgb, black calc(32% * var(--k)), var(--sq)) 100%
+    );
+  box-shadow:
+    inset 0 0 0 1px var(--square-outline),
+    inset 0 1px 0 rgb(255 255 255 / calc(0.55 * var(--k))),
+    inset 0 -2px 3px color-mix(in srgb, color-mix(in srgb, black 60%, var(--sq)) calc(55% * var(--k)), transparent),
+    0 0 0 1px rgb(0 0 0 / calc(0.35 * var(--k))),
+    0 3px 4px rgb(0 0 0 / calc(0.55 * var(--k))),
+    0 1px 1px rgb(0 0 0 / calc(0.4 * var(--k)));
+}
+/* The same below 12px (lists, cards, the All restaurants grid): half the offsets and blurs */
+@utility restaurant-square-sm {
+  --k: max(0, var(--chip-depth));
+  background:
+    radial-gradient(
+      90% 60% at 32% 18%,
+      rgb(255 255 255 / calc(0.6 * var(--k))),
+      rgb(255 255 255 / calc(0.1 * var(--k))) 45%,
+      transparent 60%
+    ),
+    linear-gradient(
+      155deg,
+      color-mix(in srgb, white calc(28% * var(--k)), var(--sq)) 0%,
+      var(--sq) 50%,
+      color-mix(in srgb, black calc(32% * var(--k)), var(--sq)) 100%
+    );
+  box-shadow:
+    inset 0 0 0 1px var(--square-outline),
+    inset 0 1px 0 rgb(255 255 255 / calc(0.5 * var(--k))),
+    inset 0 -1px 1.5px color-mix(in srgb, color-mix(in srgb, black 60%, var(--sq)) calc(50% * var(--k)), transparent),
+    0 0 0 0.5px rgb(0 0 0 / calc(0.4 * var(--k))),
+    0 1.5px 2px rgb(0 0 0 / calc(0.55 * var(--k)));
+}
 @utility sk-on-card {
   background: var(--surface-muted);
 }
