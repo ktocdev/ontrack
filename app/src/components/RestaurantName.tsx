@@ -4,7 +4,12 @@ import type { CSSProperties } from 'react'
  * A restaurant is always shown as its color square followed by its name in
  * body text; the name itself is never colored. The square is 9 to 14px with
  * an inset outline so light accents still read on white (radius 2, 3 from
- * 12px, 4 at 14px as on the Restaurants list).
+ * 12px, 4 at 14px as on the Restaurants list), and 20px (radius 5) heading a
+ * restaurant's panel on the dashboard.
+ *
+ * Since the depth round (handoff/feedback-dec-1) it has an acrylic look, raised and a
+ * little shiny, mixed from its own color (data, not a token) and scaled by --chip-depth:
+ * the `restaurant-square` utility in index.css, with smaller offsets below 12px.
  */
 
 export function RestaurantSquare({
@@ -16,14 +21,14 @@ export function RestaurantSquare({
   size?: number
   className?: string
 }) {
-  const style: CSSProperties = {
+  const style = {
     width: size,
     height: size,
-    background: color,
-    borderRadius: size >= 14 ? 4 : size >= 12 ? 3 : 2,
-    boxShadow: 'inset 0 0 0 1px var(--square-outline)',
-  }
-  return <span aria-hidden="true" className={`inline-block flex-none ${className}`} style={style} />
+    '--sq': color,
+    borderRadius: size >= 20 ? 5 : size >= 14 ? 4 : size >= 12 ? 3 : 2,
+  } as CSSProperties
+  const look = size >= 12 ? 'restaurant-square' : 'restaurant-square-sm'
+  return <span aria-hidden="true" className={`inline-block flex-none ${look} ${className}`} style={style} />
 }
 
 type Props = {
