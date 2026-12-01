@@ -81,7 +81,7 @@ Pressed (k < 0, not used yet): `linear-gradient(180deg, color 35k% toward black,
 - **Ticket card** in a panel: `surface` with `border`, `radius-ticket`, `--sheen-lift` and `shadow-lift`, 8px apart, 10px from the panel's sides and bottom. The ID in `font-mono` 12px `text-muted`, the title 16px semibold `text`, the meta line 13px `text-muted`
 - **URGENT tag and status pills:** as now, plus `shadow-badge`
 - **Header:** the greeting "Good morning, Bert" (`type-h1`, the person's first name) in place of "Dashboard"; the row has 10px above and below. The ⋯ button (48px, `radius-input`, `border`) is lifted with `--sheen-lift` and `shadow-lift`, and pressed (`surface-well`, `shadow-well`) while its menu is open. The avatar is lifted the same way. The concept also draws the ⋯ dots as small beads with the square's acrylic look (a canvas option, on in the concept)
-- **All restaurants** picker: its 2×2 grid of squares takes the acrylic look at the small size
+- **All Restaurants** picker: its 2×2 grid of squares takes the acrylic look at the small size. Its label is "All Restaurants", in title case: the one deliberate exception to sentence case in the app (decided Dec 1, 2026), since it names the whole group like a proper name. Everything else stays sentence case, "6 tickets" included
 - **Tab bar:** `surface` with `--sheen-lift` and the upward `shadow-lift`, above the list as it scrolls under
 - **"2 categories hidden · Show all":** below the list as OT-176 built it, 16px above
 
