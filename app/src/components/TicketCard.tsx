@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Card, CardLink } from './Card'
+import { Card, CardLink, LIFTED_TICKET } from './Card'
 import { NEW_RING, useNewTicket } from './newTicket'
 import { StatusPill, WalkthroughTag, type PillStatus } from './Pill'
 import { RestaurantName } from './RestaurantName'
@@ -64,10 +64,10 @@ export function TicketCard({
     </div>
   )
   return to ? (
-    <CardLink to={to} className={ring}>
+    <CardLink to={to} className={`${LIFTED_TICKET} ${ring}`}>
       {body}
     </CardLink>
   ) : (
-    <Card className={ring}>{body}</Card>
+    <Card className={`${LIFTED_TICKET} ${ring}`}>{body}</Card>
   )
 }

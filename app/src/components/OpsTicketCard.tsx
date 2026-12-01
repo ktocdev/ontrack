@@ -1,4 +1,4 @@
-import { Card, CardLink } from './Card'
+import { Card, CardLink, LIFTED_TICKET } from './Card'
 import { RestaurantName } from './RestaurantName'
 import { NEW_RING, useNewTicket } from './newTicket'
 import { StatusPill, UrgentTag, WalkthroughTag, type PillStatus } from './Pill'
@@ -59,7 +59,7 @@ export function OpsTicketCard({
         <StatusPill status={status} label={statusLabel} />
       </span>
       <span className="text-16 font-semibold [overflow-wrap:anywhere]">{title}</span>
-      <span className="text-12 text-text-muted">
+      <span className="text-13 leading-[1.35] text-text-muted">
         {restaurant && (
           <>
             <span className="font-mono">{displayId}</span>
@@ -84,10 +84,10 @@ export function OpsTicketCard({
     </div>
   )
   return to ? (
-    <CardLink to={to} className={`flex-none text-text no-underline hover:text-text ${ring}`}>
+    <CardLink to={to} className={`flex-none text-text no-underline hover:text-text ${LIFTED_TICKET} ${ring}`}>
       {body}
     </CardLink>
   ) : (
-    <Card className={`flex-none ${ring}`}>{body}</Card>
+    <Card className={`flex-none ${LIFTED_TICKET} ${ring}`}>{body}</Card>
   )
 }

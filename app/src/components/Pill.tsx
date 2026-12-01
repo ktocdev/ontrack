@@ -43,7 +43,7 @@ export function statusLabel(status: PillStatus) {
   return STATUS[status].label
 }
 
-/** The status pill with its icon: 12px semibold, 3px 9px padding, full radius. */
+/** The status pill with its icon: 12px semibold, 3px 9px padding, full radius, shadow-badge. */
 export function StatusPill({
   status,
   label,
@@ -56,7 +56,7 @@ export function StatusPill({
   const s = STATUS[status]
   return (
     <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-pill px-[9px] py-[3px] text-12 font-semibold ${s.cls} ${className}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-pill px-[9px] py-[3px] text-12 font-semibold shadow-badge ${s.cls} ${className}`}
     >
       <s.Icon />
       {label ?? s.label}
@@ -64,10 +64,12 @@ export function StatusPill({
   )
 }
 
-/** URGENT: white text on the urgent token, 11px bold, 5px radius. */
+/** URGENT: white text on the urgent token, 11px bold, 5px radius, shadow-badge. */
 export function UrgentTag({ className = '' }: { className?: string }) {
   return (
-    <span className={`rounded-chip bg-urgent px-[7px] py-[2px] text-11 font-bold text-white ${className}`}>URGENT</span>
+    <span className={`rounded-chip bg-urgent px-[7px] py-[2px] text-11 font-bold text-white shadow-badge ${className}`}>
+      URGENT
+    </span>
   )
 }
 

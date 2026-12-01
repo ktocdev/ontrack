@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react'
+import { useId, type CSSProperties, type ReactNode } from 'react'
 import { RestaurantSquare } from './RestaurantName'
 import { IconChevronDown } from './icons'
 
@@ -109,7 +109,7 @@ export function RestaurantGroup({
         <div
           id={listId}
           className={`flex flex-col gap-2 px-2.5 pb-2.5 ${closed ? 'pt-2.5' : 'bg-[color:var(--heading-name-bg)]'}`}
-          style={{ borderRadius: `0 0 ${INNER} ${INNER}` }}
+          style={{ borderRadius: `0 0 ${INNER} ${INNER}`, '--ticket-radius': 'var(--radius-ticket)' } as CSSProperties}
         >
           {shown.map((i) => (
             <div key={i.key} className="contents">
