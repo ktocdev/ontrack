@@ -810,10 +810,10 @@ export function KitPage() {
               </div>
               <SectionLabel>Lifted, pressed and a badge (shadow-lift, shadow-well, shadow-badge)</SectionLabel>
               <div className="flex items-center gap-3">
-                <span className="flex size-12 items-center justify-center rounded-input border border-border bg-surface bg-[image:var(--sheen-lift)] text-12 shadow-lift">
+                <span className="flex h-12 min-w-12 items-center justify-center rounded-input border border-border bg-surface bg-[image:var(--sheen-lift)] px-3 text-12 shadow-lift">
                   Lifted
                 </span>
-                <span className="flex size-12 items-center justify-center rounded-input border border-border bg-surface-well text-12 shadow-well">
+                <span className="flex h-12 min-w-12 items-center justify-center rounded-input border border-border bg-surface-well px-3 text-12 shadow-well">
                   Pressed
                 </span>
                 <span className="rounded-chip bg-urgent px-[7px] py-1 text-11 font-bold text-white shadow-badge">
