@@ -165,7 +165,25 @@ A screen that needs real data can only render against the stack, which runs in C
 - Secrets live only in Supabase and GitHub Actions settings. Never commit a `.env`.
 - Each phase ends with a short note of what changed and what the client should try.
 
-## Current work: second round of feedback after Phase 8
+## Current work: dashboard depth (Dec 1, 2026)
+
+The plan's After Phase 8 · Dashboard depth section says what ships, one PR each. The spec is `handoff/feedback-dec-1/dashboard-depth.md` and its values are meant to be matched (the concept `dashboard-depth.dc.html` beside it is the reference); this is not a board in `design/screens`, so read the spec, not a PNG.
+
+- Depth tokens first: `--depth` scales every well and lift, with `--shadow-rgb`, `--shadow-k` and `--highlight-k` per theme; `surface-well`, `radius-group`, `radius-ticket`; the well, lift, badge and heading shadows. Never write a shadow's numbers into a component.
+- Containers press in, what you read or tap lifts. Borders stay. Only the pieces the spec names change; Walkthroughs and Equipment change only through shared components.
+- The restaurant's color is data: its acrylic square is mixed from it with `color-mix`, scaled by `--chip-depth`. The panel is a neutral well, not a tint.
+- Light values are derived and waiting on review: check every piece on `/kit` in both themes.
+
+| PR    | Scope |
+| ----- | ----- |
+| OT-181 | Plan update; the spec and concept in `handoff/feedback-dec-1/` |
+| OT-182 | Depth tokens in both themes; `design/tokens.md`; `/kit` and the docs |
+| OT-183 | Restaurant heading and panel; the acrylic `RestaurantSquare`; leadership's list |
+| OT-184 | Lifted ticket cards and badges; Walkthroughs and Equipment checked |
+| OT-185 | Header (greeting, lifted ⋯ and avatar, acrylic grid) and the lifted tab bar |
+| OT-186 | Design system re-synced from `main`; its README's rules |
+
+## Second round of feedback after Phase 8, for the record
 
 The plan's After Phase 8 section (Nov 24, 2026) says what ships, one PR each; the concepts it points to are in `handoff/feedback-nov-24/` (a starting point, not boards to match exactly).
 

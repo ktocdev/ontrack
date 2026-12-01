@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dashboard, inset panels with raised tickets (OnTrack tokens)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0b0e0d}
+/* OnTrack design system tokens, dark theme (ds/ontrack/tokens.json) */
+:root{
+--bg:#121716;--surface:#1b2220;--surface-sunken:#232b29;--surface-muted:#2a3331;--surface-hover:#202826;
+--border:#2e3835;--border-strong:#3c4744;
+--text:#eef1ee;--text-body:#d6dcd8;--text-secondary:#a8b2ad;--text-muted:#8a948f;--text-faint:#c2c9c5;
+--brand:#3ea583;--brand-strong:#5cbf9e;--brand-tint-faint:#162823;
+--urgent:#d9542a;--info:#6fa3e8;--info-tint-faint:#1a2533;
+--status-open-bg:#463c31;--status-open-text:#f2a273;
+--radius-input:12px;--radius-chip:5px;--radius-pill:999px;--radius-tag:6px;
+--shadow-raised:0 8px 24px -8px rgba(0,0,0,0.6);
+--font-display:'Archivo',system-ui,sans-serif;--font-body:'Public Sans',system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;
+/* Proposed for this design (not in the system yet) */
+--surface-well:#171d1b;
+}
+/* Light theme: the system's light values; --surface-well is proposed */
+.ot-light{
+--bg:#f3f4f1;--surface:#ffffff;--surface-sunken:#e5e8e3;--surface-muted:#eceeeb;--surface-hover:#f7f8f6;
+--border:#dde1dc;--border-strong:#c9cfca;
+--text:#15201b;--text-body:#2e3833;--text-secondary:#4d5752;--text-muted:#5a645f;--text-faint:#3f4944;
+--brand:#12634f;--brand-strong:#0b4537;--brand-tint-faint:#f4f9f7;
+--urgent:#b4400c;--info:#1b4f91;--info-tint-faint:#f5f8fd;
+--status-open-bg:#fbeadf;--status-open-text:#94390a;
+--shadow-raised:0 8px 24px -8px rgba(21,32,27,0.4);
+--surface-well:#eaece7;
+}
+a{color:var(--brand)}a:hover{color:var(--brand-strong)}
+button{font-family:inherit}
+</style>
+</helmet>
+<div class="{{ themeClass }}" style="width: 390px; height: 844px; box-sizing: border-box; background: var(--bg); color: var(--text); font-family: var(--font-body); display: flex; flex-direction: column; overflow: hidden; position: relative">
+
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+    <sc-if value="{{ bg.curve }}" hint-placeholder-val="{{ false }}">
+      <svg width="390" height="844" viewBox="0 0 390 844" style="display: block"><g transform="translate(-3.7 -24.3)"><path d="M0 204.9 C14 162 70 154 136 152 C180 151 210 152 238 128 C266 104 289 70 289 40 C289 22 287 10 288 0 L0 0 Z" fill="{{ bgTint }}"></path><path d="M0 204.9 C14 162 70 154 136 152 C180 151 210 152 238 128 C266 104 289 70 289 40 C289 22 287 10 288 0" fill="none" stroke="{{ edgeStroke }}" stroke-width="1.5"></path></g></svg>
+    </sc-if>
+    <sc-if value="{{ bg.angle }}" hint-placeholder-val="{{ false }}">
+      <svg width="390" height="844" viewBox="0 0 390 844" style="display: block"><polygon points="-10,-10 400,-10 400,92 -10,196" fill="{{ bgTint }}"></polygon><line x1="-10" y1="196" x2="400" y2="92" stroke="{{ edgeStroke }}" stroke-width="1.5"></line></svg>
+    </sc-if>
+    <sc-if value="{{ bg.arc }}" hint-placeholder-val="{{ false }}">
+      <svg width="390" height="844" viewBox="0 0 390 844" style="display: block"><circle cx="372" cy="-36" r="232" fill="{{ bgTint }}"></circle><circle cx="372" cy="-36" r="232" fill="none" stroke="{{ edgeStroke }}" stroke-width="1.5"></circle><circle cx="372" cy="-36" r="276" fill="none" stroke="{{ edgeStroke }}" stroke-width="1" opacity="0.5"></circle></svg>
+    </sc-if>
+    <sc-if value="{{ bg.wave }}" hint-placeholder-val="{{ false }}">
+      <svg width="390" height="844" viewBox="0 0 390 844" style="display: block"><path d="M-10 -10 H400 V112 C340 158 268 172 198 150 C128 128 64 146 -10 192 Z" fill="{{ bgTint }}"></path><path d="M400 112 C340 158 268 172 198 150 C128 128 64 146 -10 192" fill="none" stroke="{{ edgeStroke }}" stroke-width="1.5"></path></svg>
+    </sc-if>
+    <sc-if value="{{ bg.bands }}" hint-placeholder-val="{{ false }}">
+      <svg width="390" height="844" viewBox="0 0 390 844" style="display: block"><polygon points="-10,-10 400,-10 400,64 -10,168" fill="{{ bgTint }}"></polygon><polygon points="-10,180 400,76 400,90 -10,194" fill="{{ bandFill }}"></polygon><polygon points="-10,204 400,100 400,104 -10,208" fill="{{ bandFill }}" opacity="0.6"></polygon></svg>
+    </sc-if>
+    <sc-if value="{{ bg.lines }}" hint-placeholder-val="{{ false }}">
+      <svg width="390" height="844" viewBox="0 0 390 844" style="display: block" fill="none" stroke="{{ lineStroke }}" stroke-width="1.25"><path d="M-10 36 C90 4 230 70 400 18"></path><path d="M-10 76 C100 40 236 108 400 54"></path><path d="M-10 116 C110 78 242 146 400 92"></path><path d="M-10 156 C120 116 248 184 400 130"></path><path d="M-10 196 C130 154 254 222 400 168"></path></svg>
+    </sc-if>
+    <sc-if value="{{ bg.wires }}" hint-placeholder-val="{{ false }}">
+      <svg width="390" height="844" viewBox="0 0 390 844" style="display: block"><defs><linearGradient id="ot-wire-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="390" y2="0"><stop offset="0" stop-color="#3ea583" stop-opacity="0.06"></stop><stop offset="0.3" stop-color="#3ea583" stop-opacity="0.16"></stop><stop offset="0.5" stop-color="#5cbf9e" stop-opacity="0.42"></stop><stop offset="0.75" stop-color="#5cbf9e" stop-opacity="0.42"></stop><stop offset="1" stop-color="#3ea583" stop-opacity="0.2"></stop></linearGradient></defs><g fill="url(#ot-wire-fade)"><path d="M-9.9 92.2 L-3.9 89.2 L2.1 86.4 L8.2 83.9 L14.3 81.6 L20.5 79.4 L26.6 77.5 L32.8 75.8 L39.1 74.2 L45.4 72.8 L51.7 71.6 L58.0 70.5 L64.3 69.5 L70.7 68.7 L77.2 68.0 L83.6 67.5 L90.1 67.0 L96.6 66.6 L103.1 66.4 L109.7 66.2 L116.3 66.1 L122.9 66.1 L129.6 66.1 L136.2 66.2 L143.0 66.3 L149.7 66.5 L156.4 66.7 L163.2 66.9 L170.0 67.1 L176.9 67.3 L183.7 67.5 L190.6 67.6 L197.5 67.8 L204.5 67.8 L211.5 67.9 L218.5 67.8 L225.5 67.7 L232.5 67.5 L239.6 67.1 L246.7 66.7 L253.8 66.1 L260.9 65.5 L268.1 64.7 L275.3 63.7 L282.5 62.6 L289.7 61.4 L296.9 60.0 L304.2 58.5 L311.4 56.8 L318.7 54.9 L326.0 52.8 L333.4 50.5 L340.7 48.1 L348.1 45.4 L355.4 42.5 L362.8 39.4 L370.3 36.1 L377.7 32.5 L385.1 28.6 L392.6 24.5 L400.1 20.2 L399.9 19.8 L392.4 24.2 L384.9 28.2 L377.5 32.0 L370.0 35.6 L362.6 38.9 L355.2 41.9 L347.8 44.7 L340.4 47.3 L333.1 49.6 L325.7 51.8 L318.4 53.7 L311.1 55.4 L303.9 57.0 L296.6 58.4 L289.4 59.6 L282.2 60.7 L275.0 61.6 L267.8 62.4 L260.7 63.1 L253.6 63.6 L246.5 64.1 L239.5 64.5 L232.4 64.8 L225.4 65.1 L218.4 65.2 L211.4 65.4 L204.5 65.5 L197.6 65.5 L190.6 65.5 L183.8 65.5 L176.9 65.5 L170.1 65.5 L163.3 65.4 L156.5 65.3 L149.7 65.3 L143.0 65.3 L136.3 65.3 L129.6 65.3 L122.9 65.3 L116.3 65.5 L109.7 65.6 L103.1 65.9 L96.6 66.2 L90.1 66.6 L83.6 67.0 L77.1 67.6 L70.7 68.3 L64.3 69.2 L57.9 70.1 L51.6 71.2 L45.3 72.5 L39.0 73.9 L32.8 75.4 L26.5 77.2 L20.4 79.1 L14.2 81.2 L8.1 83.6 L2.0 86.1 L-4.1 88.9 L-10.1 91.8 Z"></path><path d="M-9.9 132.2 L-3.9 129.2 L2.1 126.4 L8.2 123.9 L14.3 121.6 L20.5 119.4 L26.6 117.5 L32.8 115.8 L39.1 114.2 L45.4 112.8 L51.7 111.6 L58.0 110.5 L64.3 109.5 L70.7 108.7 L77.2 108.0 L83.6 107.5 L90.1 107.0 L96.6 106.6 L103.1 106.4 L109.7 106.2 L116.3 106.1 L122.9 106.1 L129.6 106.1 L136.2 106.2 L143.0 106.3 L149.7 106.5 L156.4 106.7 L163.2 106.9 L170.0 107.1 L176.9 107.3 L183.7 107.5 L190.6 107.6 L197.5 107.8 L204.5 107.8 L211.5 107.9 L218.5 107.8 L225.5 107.7 L232.5 107.5 L239.6 107.1 L246.7 106.7 L253.8 106.1 L260.9 105.5 L268.1 104.7 L275.3 103.7 L282.5 102.6 L289.7 101.4 L296.9 100.0 L304.2 98.5 L311.4 96.8 L318.7 94.9 L326.0 92.8 L333.4 90.5 L340.7 88.1 L348.1 85.4 L355.4 82.5 L362.8 79.4 L370.3 76.1 L377.7 72.5 L385.1 68.6 L392.6 64.5 L400.1 60.2 L399.9 59.8 L392.4 64.2 L384.9 68.2 L377.5 72.0 L370.0 75.6 L362.6 78.9 L355.2 81.9 L347.8 84.7 L340.4 87.3 L333.1 89.6 L325.7 91.8 L318.4 93.7 L311.1 95.4 L303.9 97.0 L296.6 98.4 L289.4 99.6 L282.2 100.7 L275.0 101.6 L267.8 102.4 L260.7 103.1 L253.6 103.6 L246.5 104.1 L239.5 104.5 L232.4 104.8 L225.4 105.1 L218.4 105.2 L211.4 105.4 L204.5 105.5 L197.6 105.5 L190.6 105.5 L183.8 105.5 L176.9 105.5 L170.1 105.5 L163.3 105.4 L156.5 105.3 L149.7 105.3 L143.0 105.3 L136.3 105.3 L129.6 105.3 L122.9 105.3 L116.3 105.5 L109.7 105.6 L103.1 105.9 L96.6 106.2 L90.1 106.6 L83.6 107.0 L77.1 107.6 L70.7 108.3 L64.3 109.2 L57.9 110.1 L51.6 111.2 L45.3 112.5 L39.0 113.9 L32.8 115.4 L26.5 117.2 L20.4 119.1 L14.2 121.2 L8.1 123.6 L2.0 126.1 L-4.1 128.9 L-10.1 131.8 Z"></path><path d="M-9.9 172.2 L-3.9 169.2 L2.1 166.4 L8.2 163.9 L14.3 161.6 L20.5 159.4 L26.6 157.5 L32.8 155.8 L39.1 154.2 L45.4 152.8 L51.7 151.6 L58.0 150.5 L64.3 149.5 L70.7 148.7 L77.2 148.0 L83.6 147.5 L90.1 147.0 L96.6 146.6 L103.1 146.4 L109.7 146.2 L116.3 146.1 L122.9 146.1 L129.6 146.1 L136.2 146.2 L143.0 146.3 L149.7 146.5 L156.4 146.7 L163.2 146.9 L170.0 147.1 L176.9 147.3 L183.7 147.5 L190.6 147.6 L197.5 147.8 L204.5 147.8 L211.5 147.9 L218.5 147.8 L225.5 147.7 L232.5 147.5 L239.6 147.1 L246.7 146.7 L253.8 146.1 L260.9 145.5 L268.1 144.7 L275.3 143.7 L282.5 142.6 L289.7 141.4 L296.9 140.0 L304.2 138.5 L311.4 136.8 L318.7 134.9 L326.0 132.8 L333.4 130.5 L340.7 128.1 L348.1 125.4 L355.4 122.5 L362.8 119.4 L370.3 116.1 L377.7 112.5 L385.1 108.6 L392.6 104.5 L400.1 100.2 L399.9 99.8 L392.4 104.2 L384.9 108.2 L377.5 112.0 L370.0 115.6 L362.6 118.9 L355.2 121.9 L347.8 124.7 L340.4 127.3 L333.1 129.6 L325.7 131.8 L318.4 133.7 L311.1 135.4 L303.9 137.0 L296.6 138.4 L289.4 139.6 L282.2 140.7 L275.0 141.6 L267.8 142.4 L260.7 143.1 L253.6 143.6 L246.5 144.1 L239.5 144.5 L232.4 144.8 L225.4 145.1 L218.4 145.2 L211.4 145.4 L204.5 145.5 L197.6 145.5 L190.6 145.5 L183.8 145.5 L176.9 145.5 L170.1 145.5 L163.3 145.4 L156.5 145.3 L149.7 145.3 L143.0 145.3 L136.3 145.3 L129.6 145.3 L122.9 145.3 L116.3 145.5 L109.7 145.6 L103.1 145.9 L96.6 146.2 L90.1 146.6 L83.6 147.0 L77.1 147.6 L70.7 148.3 L64.3 149.2 L57.9 150.1 L51.6 151.2 L45.3 152.5 L39.0 153.9 L32.8 155.4 L26.5 157.2 L20.4 159.1 L14.2 161.2 L8.1 163.6 L2.0 166.1 L-4.1 168.9 L-10.1 171.8 Z"></path></g></svg>
+    </sc-if>
+  </div>
+
+  <header style="position: relative; padding: 20px 20px 4px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <button type="button" style="display: flex; align-items: center; gap: 10px; background: transparent; border: 0; color: var(--text); padding: 0; min-height: 44px; font-size: 16px; font-weight: 600; cursor: pointer">
+        <span aria-hidden="true" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; width: 18px; height: 18px">
+          <sc-for list="{{ switcherChips }}" as="c" hint-placeholder-count="4">
+            <span style="width: 8px; height: 8px; border-radius: 2.5px; background: {{ c.bg }}; box-shadow: {{ c.shadow }}"></span>
+          </sc-for>
+        </span>
+        All restaurants (4)
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+      </button>
+      <button type="button" aria-label="Account" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: {{ avatarFill }}; box-shadow: {{ raisedShadow }}; color: var(--info); font-size: 15px; font-weight: 700; cursor: pointer">BV</button>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 0">
+      <sc-if value="{{ greeting }}" hint-placeholder-val="{{ false }}">
+        <h1 style="margin: 0; min-width: 0; font-family: var(--font-display); font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--text)">Good morning, Bert</h1>
+      </sc-if>
+      <sc-if value="{{ notGreeting }}" hint-placeholder-val="{{ true }}">
+        <h1 style="margin: 0; font-family: var(--font-display); font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--text)">Dashboard</h1>
+      </sc-if>
+      <button type="button" onClick="{{ toggleMenu }}" aria-label="More options" aria-expanded="{{ menuOpen }}" style="width: 48px; height: 48px; border-radius: var(--radius-input); background: {{ moreFill }}; border: 1px solid var(--border); box-shadow: {{ moreShadow }}; color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0">
+        <sc-if value="{{ beads }}" hint-placeholder-val="{{ false }}">
+          <span aria-hidden="true" style="display: flex; align-items: center; gap: 4px">
+            <sc-for list="{{ beadList }}" as="b" hint-placeholder-count="3">
+              <span style="width: 6px; height: 6px; border-radius: 50%; background: {{ b.bg }}; box-shadow: {{ b.shadow }}"></span>
+            </sc-for>
+          </span>
+        </sc-if>
+        <sc-if value="{{ notBeads }}" hint-placeholder-val="{{ true }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg>
+        </sc-if>
+      </button>
+    </div>
+  </header>
+
+  <main style="position: relative; flex: 1; min-height: 0; overflow-y: auto; padding: 14px 14px 0; display: flex; flex-direction: column; gap: 12px">
+    <sc-for list="{{ restaurants }}" as="r" hint-placeholder-count="3">
+      <section style="background: {{ r.panelBg }}; border: 1px solid {{ r.panelBorder }}; border-radius: {{ r.groupRadius }}; box-shadow: {{ r.panelShadow }}; flex-shrink: 0">
+        <button type="button" onClick="{{ r.toggle }}" aria-expanded="{{ r.expanded }}" style="width: 100%; display: flex; flex-direction: column; padding: 0; background: transparent; border: 0; color: var(--text-body); text-align: left; cursor: pointer">
+          <span style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: {{ r.nameBg }}; box-shadow: {{ r.nameShadow }}; border-radius: {{ r.nameRadius }}">
+            <span style="width: 20px; height: 20px; border-radius: 5px; background: {{ r.chipBg }}; box-shadow: {{ r.chipShadow }}; flex-shrink: 0"></span>
+            <span style="flex: 1; min-width: 0; padding-top: 2px; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; color: var(--text-secondary)">{{ r.name }}</span>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: {{ r.chevron }}; flex-shrink: 0; color: var(--text-secondary)"><path d="m6 9 6 6 6-6"></path></svg>
+          </span>
+          <sc-if value="{{ r.collapsed }}" hint-placeholder-val="{{ true }}">
+          <sc-if value="{{ headingRule }}" hint-placeholder-val="{{ true }}">
+            <span aria-hidden="true" style="display: block; height: 1px; background: var(--border)"></span>
+          </sc-if>
+          <span style="position: relative; display: flex; align-items: center; gap: 12px; padding: 16px 16px; min-height: 60px; box-sizing: border-box; background: {{ r.countBg }}; box-shadow: {{ r.countShadow }}; border-radius: {{ r.countRadius }}">
+            <span style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
+              <span style="font-size: 20px; font-weight: 600; line-height: 1.25; color: var(--text); white-space: nowrap">{{ r.openLabel }}</span>
+              <sc-if value="{{ r.hasUrgent }}" hint-placeholder-val="{{ false }}">
+                <span style="font-size: 20px; line-height: 1.25; color: var(--text-secondary)">·</span>
+                <span style="font-size: 20px; font-weight: 600; line-height: 1.25; color: var(--urgent); white-space: nowrap">{{ r.urgentLabel }}</span>
+              </sc-if>
+            </span>
+          </span>
+          </sc-if>
+        </button>
+        <sc-if value="{{ r.expanded }}" hint-placeholder-val="{{ false }}">
+          <div style="padding: {{ r.listPad }}; display: flex; flex-direction: column; gap: 8px; background: {{ r.listBg }}; border-radius: {{ r.listRadius }}">
+            <sc-for list="{{ r.tickets }}" as="t" hint-placeholder-count="3">
+              <article style="background: {{ r.cardFill }}; border: 1px solid {{ r.cardBorder }}; border-radius: {{ r.ticketRadius }}; box-shadow: {{ r.cardShadow }}; padding: 14px 14px 14px 16px; display: flex; flex-direction: column; gap: 6px">
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <sc-if value="{{ t.urgent }}" hint-placeholder-val="{{ false }}">
+                    <span style="background: var(--urgent); color: #ffffff; font-size: 11px; font-weight: 700; line-height: 1.2; letter-spacing: 0.04em; padding: 4px 7px; border-radius: var(--radius-chip); box-shadow: {{ r.badgeShadow }}">URGENT</span>
+                  </sc-if>
+                  <span style="font-family: var(--font-mono); font-size: 12px; font-weight: 500; line-height: 1.3; color: var(--text-muted); flex: 1">{{ t.id }}</span>
+                  <span style="display: inline-flex; align-items: center; gap: 6px; background: var(--status-open-bg); color: var(--status-open-text); font-size: 14px; font-weight: 600; padding: 5px 11px; border-radius: var(--radius-pill); box-shadow: {{ r.badgeShadow }}">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle></svg>
+                    Open
+                  </span>
+                </div>
+                <h3 style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--text)">{{ t.title }}</h3>
+                <p style="margin: 0; font-size: 13px; line-height: 1.35; color: var(--text-muted)">{{ t.meta }}</p>
+              </article>
+            </sc-for>
+          </div>
+        </sc-if>
+      </section>
+    </sc-for>
+    <p style="margin: 0; padding: 16px 6px 20px; flex-shrink: 0; font-size: 14px; color: var(--text-secondary)">2 categories hidden · <a href="#show-all" style="font-weight: 600; text-decoration: none">Show all</a></p>
+  </main>
+
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div role="menu" style="position: absolute; top: 150px; right: 20px; z-index: 2; width: 260px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-input); padding: 6px; display: flex; flex-direction: column; box-shadow: var(--shadow-raised)">
+      <button type="button" role="menuitem" onClick="{{ toggleMenu }}" style="text-align: left; min-height: 52px; padding: 0 16px; background: transparent; border: 0; color: var(--text); font-size: 16px; font-weight: 600; border-radius: 10px; cursor: pointer">View closed tickets</button>
+      <button type="button" role="menuitem" onClick="{{ toggleMenu }}" style="text-align: left; min-height: 52px; padding: 0 16px; background: transparent; border: 0; color: var(--text); font-size: 16px; font-weight: 600; border-radius: 10px; cursor: pointer">In-house tasks</button>
+      <button type="button" role="menuitem" onClick="{{ toggleMenu }}" style="text-align: left; min-height: 52px; padding: 0 16px; background: transparent; border: 0; color: var(--text); font-size: 16px; font-weight: 600; border-radius: 10px; cursor: pointer">Sort restaurants</button>
+    </div>
+  </sc-if>
+
+  <nav aria-label="Primary" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: {{ navFill }}; border-top: 1px solid var(--border); box-shadow: {{ navShadow }}; position: relative; z-index: 1; padding: 10px 4px 22px">
+    <a href="#dashboard" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: var(--brand); font-size: 13px; font-weight: 600; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg>
+      Dashboard
+    </a>
+    <a href="#walkthroughs" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: var(--text-secondary); font-size: 13px; font-weight: 500; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 2h6v4H9z"></path><path d="m9 13 2 2 4-4"></path></svg>
+      Walkthroughs
+    </a>
+    <a href="#equipment" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: var(--text-secondary); font-size: 13px; font-weight: 500; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"></path></svg>
+      Equipment
+    </a>
+    <a href="#contractors" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: var(--text-secondary); font-size: 13px; font-weight: 500; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"></path><path d="M3 13h18"></path></svg>
+      Contractors
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;panelStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Restaurant tint&quot;,&quot;Neutral&quot;],&quot;default&quot;:&quot;Neutral&quot;,&quot;section&quot;:&quot;Group panels&quot;},&quot;tintStrength&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0.04,&quot;max&quot;:0.24,&quot;step&quot;:0.01,&quot;default&quot;:0.09,&quot;section&quot;:&quot;Group panels&quot;},&quot;groupRadius&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:32,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;,&quot;default&quot;:8,&quot;section&quot;:&quot;Corners&quot;},&quot;ticketRadius&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:28,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;,&quot;default&quot;:6,&quot;section&quot;:&quot;Corners&quot;},&quot;depth&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:1.5,&quot;step&quot;:0.05,&quot;default&quot;:0.25,&quot;section&quot;:&quot;Depth&quot;},&quot;ticketList&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Gap above&quot;,&quot;Match name row&quot;],&quot;default&quot;:&quot;Match name row&quot;,&quot;section&quot;:&quot;Group panels&quot;},&quot;headingRule&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;Group panels&quot;},&quot;greeting&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;Header&quot;},&quot;badgeShadow&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:1,&quot;step&quot;:0.05,&quot;default&quot;:0.25,&quot;section&quot;:&quot;Depth&quot;},&quot;beads&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;Header&quot;},&quot;headingDepth&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:1.5,&quot;step&quot;:0.05,&quot;default&quot;:0.6,&quot;section&quot;:&quot;Depth&quot;},&quot;chipDepth&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:-1,&quot;max&quot;:1,&quot;step&quot;:0.05,&quot;default&quot;:0.25,&quot;section&quot;:&quot;Depth&quot;},&quot;bgStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;None&quot;,&quot;Your curve&quot;,&quot;Angle&quot;,&quot;Arc&quot;,&quot;Wave&quot;,&quot;Bands&quot;,&quot;Contour lines&quot;,&quot;Wires&quot;],&quot;default&quot;:&quot;None&quot;,&quot;section&quot;:&quot;Background&quot;},&quot;bgTint&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#162823&quot;,&quot;options&quot;:[&quot;#162823&quot;,&quot;#1a2f29&quot;,&quot;#1a2533&quot;,&quot;#1b2220&quot;],&quot;section&quot;:&quot;Background&quot;},&quot;edgeLine&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;Background&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Dark&quot;,&quot;Light&quot;],&quot;default&quot;:&quot;Dark&quot;,&quot;section&quot;:&quot;Theme&quot;},&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: { tk: true } };
+  }
+  mix(hexA, hexB, t) {
+    const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const a = p(hexA), b = p(hexB);
+    return '#' + a.map((v, i) => Math.round(b[i] + (v - b[i]) * t).toString(16).padStart(2, '0')).join('');
+  }
+  rgba(hex, a) {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + (+a.toFixed(3)) + ')';
+  }
+  chip(color, cd) {
+    const k = Math.abs(cd);
+    if (k < 0.01) return { bg: color, shadow: 'none' };
+    if (cd > 0) {
+      return {
+        bg: 'radial-gradient(90% 60% at 32% 18%, rgba(255,255,255,' + (+(0.65 * k).toFixed(3)) + '), rgba(255,255,255,' + (+(0.12 * k).toFixed(3)) + ') 45%, rgba(255,255,255,0) 60%), linear-gradient(155deg, ' + this.mix('#ffffff', color, 0.28 * k) + ' 0%, ' + color + ' 50%, ' + this.mix('#000000', color, 0.32 * k) + ' 100%)',
+        shadow: 'inset 0 1px 0 rgba(255,255,255,' + (+(0.55 * k).toFixed(3)) + '), inset 0 -2px 3px ' + this.rgba(this.mix('#000000', color, 0.6), 0.55 * k) + ', 0 0 0 1px rgba(0,0,0,' + (+(0.35 * k).toFixed(3)) + '), 0 3px 4px rgba(0,0,0,' + (+(0.55 * k).toFixed(3)) + '), 0 1px 1px rgba(0,0,0,' + (+(0.4 * k).toFixed(3)) + ')'
+      };
+    }
+    return {
+      bg: 'linear-gradient(180deg, ' + this.mix('#000000', color, 0.35 * k) + ' 0%, ' + color + ' 60%, ' + this.mix('#ffffff', color, 0.1 * k) + ' 100%)',
+      shadow: 'inset 0 2px 3px rgba(0,0,0,' + (+(0.6 * k).toFixed(3)) + '), inset 0 1px 1px rgba(0,0,0,' + (+(0.5 * k).toFixed(3)) + '), inset 0 0 0 1px rgba(0,0,0,' + (+(0.2 * k).toFixed(3)) + '), 0 1px 0 rgba(255,255,255,' + (+(0.12 * k).toFixed(3)) + ')'
+    };
+  }
+  chipSmall(color, cd) {
+    const k = Math.abs(cd);
+    const f = (v) => +(v * k).toFixed(3);
+    if (k < 0.01) return { bg: color, shadow: 'none' };
+    if (cd > 0) {
+      return {
+        bg: 'radial-gradient(90% 60% at 32% 18%, rgba(255,255,255,' + f(0.6) + '), rgba(255,255,255,' + f(0.1) + ') 45%, rgba(255,255,255,0) 60%), linear-gradient(155deg, ' + this.mix('#ffffff', color, 0.28 * k) + ' 0%, ' + color + ' 50%, ' + this.mix('#000000', color, 0.32 * k) + ' 100%)',
+        shadow: 'inset 0 1px 0 rgba(255,255,255,' + f(0.5) + '), inset 0 -1px 1.5px ' + this.rgba(this.mix('#000000', color, 0.6), 0.5 * k) + ', 0 0 0 0.5px rgba(0,0,0,' + f(0.4) + '), 0 1.5px 2px rgba(0,0,0,' + f(0.55) + ')'
+      };
+    }
+    return {
+      bg: 'linear-gradient(180deg, ' + this.mix('#000000', color, 0.35 * k) + ' 0%, ' + color + ' 60%, ' + this.mix('#ffffff', color, 0.1 * k) + ' 100%)',
+      shadow: 'inset 0 1px 1.5px rgba(0,0,0,' + f(0.65) + '), inset 0 0 0 0.5px rgba(0,0,0,' + f(0.3) + '), 0 0.5px 0 rgba(255,255,255,' + f(0.14) + ')'
+    };
+  }
+  renderVals() {
+    // OnTrack dark tokens used in computed styles (same values as the :root block)
+    const light = (this.props.theme ?? 'Dark') === 'Light';
+    const themeClass = light ? 'ot-light' : 'ot-dark';
+    const T = light
+      ? { surface: '#ffffff', border: '#dde1dc', well: '#eaece7' /* proposed --surface-well */, brand: '#12634f', brandStrong: '#0b4537', textFaint: '#3f4944', infoTintFaint: '#f5f8fd' }
+      : { surface: '#1b2220', border: '#2e3835', well: '#171d1b' /* proposed --surface-well */, brand: '#3ea583', brandStrong: '#5cbf9e', textFaint: '#c2c9c5', infoTintFaint: '#1a2533' };
+    // Shadows: black in dark; the text color at lower alpha in light (as the system's shadows do). Highlights: white, stronger in light.
+    const SH = light ? '21,32,27' : '0,0,0';
+    const sa = (a) => +(a * (light ? 0.4 : 1)).toFixed(3);
+    const ha = (a) => +Math.min(1, a * (light ? 8 : 1)).toFixed(3);
+    const cd = this.props.chipDepth ?? 0.25;
+    const bs = this.props.badgeShadow ?? 0.25;
+    const badgeShadow = bs < 0.01 ? 'none' : '0 1px 1px rgba(' + SH + ',' + sa((+(0.45 * bs).toFixed(3))) + '), 0 ' + (+(1 + 2 * bs).toFixed(2)) + 'px ' + (+(2 + 5 * bs).toFixed(2)) + 'px rgba(' + SH + ',' + sa((+(0.5 * bs).toFixed(3))) + ')';
+    const style = this.props.panelStyle ?? 'Neutral';
+    const s = this.props.tintStrength ?? 0.09;
+    const tinted = style !== 'Neutral';
+    const d = this.props.depth ?? 0.25;
+    const al = (a) => +(a * d).toFixed(3);
+    const groupRadius = (this.props.groupRadius ?? 8) + 'px';
+    const inner = Math.max((this.props.groupRadius ?? 8) - 1, 0) + 'px';
+    const hdv = this.props.headingDepth ?? 0.6;
+    const hd = (a) => +(a * hdv).toFixed(3);
+    const ticketRadius = (this.props.ticketRadius ?? 6) + 'px';
+    const data = [
+      { key: 'tk', name: 'Test Kitchen 123', color: '#e9a6f0', open: 6, urgent: 1, tickets: [
+        { id: 'OT-0036', title: 'Test urgent ticket', meta: 'FOH · HVAC · 17h ago', urgent: true },
+        { id: 'OT-0029', title: 'Bathroom fairy lights are half out', meta: 'FOH · Lighting · 23h ago' },
+        { id: 'OT-0030', title: 'the lights on the stairs are out', meta: 'FOH · Lighting · 22h ago' },
+        { id: 'OT-0032', title: 'Toilet is running', meta: 'FOH · Plumbing · 22h ago' },
+        { id: 'OT-0028', title: '[Ticket title]', meta: '[Area] · [Category] · [Age]' }
+      ] },
+      { key: 'fl', name: "Federale's Logan Square", color: '#7d8f5c', open: 5, urgent: 0, tickets: [
+        { id: 'OT-00XX', title: '[Ticket title]', meta: '[Area] · [Category] · [Age]' },
+        { id: 'OT-00XX', title: '[Ticket title]', meta: '[Area] · [Category] · [Age]' }
+      ] },
+      { key: 'po', name: 'Porter', color: '#e08a1e', open: 2, urgent: 0, tickets: [
+        { id: 'OT-00XX', title: '[Ticket title]', meta: '[Area] · [Category] · [Age]' }
+      ] }
+    ];
+    const restaurants = data.map((r) => {
+      const expanded = !!this.state.open[r.key];
+      return {
+        name: r.name,
+        color: r.color,
+        expanded,
+        collapsed: !expanded,
+        chevron: expanded ? 'rotate(180deg)' : 'none',
+        openLabel: r.open + ' open',
+        hasUrgent: r.urgent > 0,
+        urgentLabel: r.urgent + ' urgent',
+        panelBg: tinted ? this.mix(r.color, T.well, s) : T.well,
+        panelBorder: tinted ? this.mix(r.color, T.well, Math.min(s * 2.6, 0.6)) : T.border,
+        cardBg: tinted ? this.mix(r.color, T.surface, s * 0.45) : T.surface,
+        cardBorder: tinted ? this.mix(r.color, T.border, s * 0.9) : T.border,
+        panelShadow: 'inset 0 3px 6px rgba(' + SH + ',' + sa(al(0.55)) + '), inset 0 1px 2px rgba(' + SH + ',' + sa(al(0.5)) + '), inset 0 -1px 0 rgba(255,255,255,' + ha(al(0.06)) + '), 0 1px 0 rgba(255,255,255,' + ha(al(0.04)) + ')',
+        cardFill: 'linear-gradient(180deg, rgba(255,255,255,' + ha(al(0.045)) + ') 0%, rgba(255,255,255,0) 60%), ' + (tinted ? this.mix(r.color, T.surface, s * 0.45) : T.surface),
+        cardShadow: 'inset 0 1px 0 rgba(255,255,255,' + ha(al(0.09)) + '), 0 1px 1px rgba(' + SH + ',' + sa(al(0.4)) + '), 0 4px 10px rgba(' + SH + ',' + sa(al(0.45)) + ')',
+        groupRadius,
+        ticketRadius,
+        nameRadius: inner + ' ' + inner + ' 0 0',
+        countRadius: expanded ? '0' : '0 0 ' + inner + ' ' + inner,
+        nameBg: 'rgba(' + SH + ',' + sa(hd(0.22)) + ')',
+        listBg: (this.props.ticketList ?? 'Match name row') === 'Match name row' ? 'rgba(' + SH + ',' + sa(hd(0.22)) + ')' : 'transparent',
+        listRadius: '0 0 ' + inner + ' ' + inner,
+        listPad: (this.props.ticketList ?? 'Match name row') === 'Match name row' ? '0 10px 10px' : '10px 10px 10px',
+        nameShadow: 'inset 0 2px 4px rgba(' + SH + ',' + sa(hd(0.45)) + '), inset 0 1px 1px rgba(' + SH + ',' + sa(hd(0.35)) + ')',
+        countBg: 'linear-gradient(180deg, rgba(255,255,255,' + ha(hd(0.035)) + ') 0%, rgba(255,255,255,' + ha(hd(0.01)) + ') 100%), ' + T.surface,
+        countShadow: 'inset 0 1px 0 rgba(255,255,255,' + ha(hd(0.06)) + '), 0 1px 1px rgba(' + SH + ',' + sa(hd(0.25)) + '), 0 2px 5px rgba(' + SH + ',' + sa(hd(0.2)) + ')',
+        badgeShadow,
+        chipBg: this.chip(r.color, cd).bg,
+        chipShadow: this.chip(r.color, cd).shadow,
+        tickets: r.tickets.map((t) => ({ urgent: false, ...t })),
+        toggle: () => this.setState({ open: { ...this.state.open, [r.key]: !expanded } })
+      };
+    });
+    const greeting = !!(this.props.greeting ?? true);
+    const headingRule = !!(this.props.headingRule ?? true);
+    const headingGap = headingRule ? '8px' : '4px';
+    const switcherChips = ['#e08a1e', '#e9a6f0', '#7d8f5c', '#3aa0c4'].map((c) => this.chipSmall(c, cd));
+    const raisedShadow = 'inset 0 1px 0 rgba(255,255,255,' + ha(al(0.09)) + '), 0 1px 1px rgba(' + SH + ',' + sa(al(0.4)) + '), 0 4px 10px rgba(' + SH + ',' + sa(al(0.45)) + ')';
+    const beads = !!(this.props.beads ?? true);
+    const navFill = 'linear-gradient(180deg, rgba(255,255,255,' + ha(al(0.045)) + ') 0%, rgba(255,255,255,0) 60%), ' + T.surface;
+    const navShadow = 'inset 0 1px 0 rgba(255,255,255,' + ha(al(0.09)) + '), 0 -1px 1px rgba(' + SH + ',' + sa(al(0.4)) + '), 0 -4px 10px rgba(' + SH + ',' + sa(al(0.45)) + ')';
+    const bgStyle = this.props.bgStyle ?? 'None';
+    const bgTint = light ? '#e3efea' : (this.props.bgTint ?? '#162823');
+    const bg = { curve: bgStyle === 'Your curve', angle: bgStyle === 'Angle', arc: bgStyle === 'Arc', wave: bgStyle === 'Wave', bands: bgStyle === 'Bands', lines: bgStyle === 'Contour lines', wires: bgStyle === 'Wires' };
+    const edgeStroke = (this.props.edgeLine ?? true) ? this.rgba(T.brand, 0.3) : 'none';
+    const bandFill = this.rgba(T.brand, 0.18);
+    const lineStroke = this.rgba(T.brand, 0.18);
+    return { themeClass, headingRule, headingGap, bg, bgTint, edgeStroke, bandFill, lineStroke, restaurants, greeting, notGreeting: !greeting, switcherChips, navShadow, navFill,
+      menuOpen: !!this.state.menu,
+      toggleMenu: () => this.setState({ menu: !this.state.menu }),
+      raisedShadow,
+      avatarFill: 'linear-gradient(180deg, rgba(255,255,255,' + ha(al(0.07)) + ') 0%, rgba(255,255,255,0) 60%), ' + T.infoTintFaint,
+      moreFill: this.state.menu ? T.well : 'linear-gradient(180deg, rgba(255,255,255,' + ha(al(0.045)) + ') 0%, rgba(255,255,255,0) 60%), ' + T.surface,
+      moreShadow: this.state.menu ? 'inset 0 3px 6px rgba(' + SH + ',' + sa(al(0.55)) + '), inset 0 1px 2px rgba(' + SH + ',' + sa(al(0.5)) + '), 0 1px 0 rgba(255,255,255,' + ha(al(0.04)) + ')' : raisedShadow,
+      beads, notBeads: !beads,
+      beadList: [0, 1, 2].map(() => this.chipSmall(T.textFaint, cd))
+    };
+  }
+}
+</script>
+</body>
+</html>
