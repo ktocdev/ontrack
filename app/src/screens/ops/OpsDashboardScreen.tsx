@@ -22,6 +22,7 @@ import { useOpsDashboard } from './useOpsDashboard'
 import { useRestaurantOrder } from './useRestaurantOrder'
 import { useRestaurantScope } from './useRestaurantScope'
 import { useRestaurantSort } from './useRestaurantSort'
+import { greeting } from '../../lib/words'
 
 /**
  * Ops · Dashboard (from design/screens/Ops-Dashboard, Empty-Ops-Dashboard, simplified
@@ -71,7 +72,13 @@ export function OpsDashboardScreen() {
   return (
     <Screen>
       <ScreenHeader
-        title="Dashboard"
+        title={
+          <>
+            {/* The greeting is what shows; the screen is still the Dashboard to a screen reader. */}
+            <span aria-hidden="true">{greeting(user.full_name)}</span>
+            <span className="sr-only">Dashboard</span>
+          </>
+        }
         topLeft={
           <RestaurantPicker restaurants={ordered} selectedId={scope.selected?.id ?? null} onSelect={scope.select} />
         }

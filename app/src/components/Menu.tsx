@@ -16,7 +16,7 @@ export function OverflowMenu({ label, items }: { label: string; items: MenuItem[
     <DropdownMenu.Root modal={false}>
       <DropdownMenu.Trigger
         aria-label={label}
-        className="flex h-11 w-11 flex-none items-center justify-center rounded-input border border-border bg-surface text-text transition-colors hover:border-border-strong active:bg-surface-muted active:duration-0 data-[state=open]:border-brand"
+        className="flex h-11 w-11 flex-none items-center justify-center rounded-input border border-border bg-surface bg-[image:var(--sheen-lift)] text-text shadow-lift transition-colors hover:border-border-strong active:bg-surface-muted active:duration-0 data-[state=open]:bg-surface-well data-[state=open]:bg-none data-[state=open]:shadow-well"
       >
         <IconEllipsis size={20} />
       </DropdownMenu.Trigger>

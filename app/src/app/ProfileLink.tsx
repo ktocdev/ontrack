@@ -25,7 +25,12 @@ export function ProfileLink({ shield = true }: { shield?: boolean }) {
     <span className="flex items-center gap-1.5 md:hidden">
       {shield && adminOnTop(user) && <AdminShield to={admin ? ROLE_HOME[user.role] : '/admin/users'} active={admin} />}
       <Link to="/profile" state={profileFrom(pathname, search)} aria-label="Your profile" className="rounded-full">
-        <Avatar name={user.full_name} role={user.role} src={photo.data} />
+        <Avatar
+          name={user.full_name}
+          role={user.role}
+          src={photo.data}
+          className="bg-[image:var(--sheen-lift)] shadow-lift"
+        />
       </Link>
     </span>
   )

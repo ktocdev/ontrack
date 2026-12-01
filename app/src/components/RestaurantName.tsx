@@ -67,7 +67,7 @@ export function AllRestaurantsSquare({ colors, className = '' }: { colors: strin
       style={{ gridTemplateColumns: 'repeat(2, 5px)', width: 11, height: 11 }}
     >
       {colors.slice(0, 4).map((c, i) => (
-        <span key={i} style={{ background: c, borderRadius: 1.5 }} />
+        <span key={i} className="restaurant-square-sm" style={{ '--sq': c, borderRadius: 1.5 } as CSSProperties} />
       ))}
     </span>
   )

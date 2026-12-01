@@ -47,7 +47,7 @@ export function TabBar({
     <nav
       aria-label={label}
       data-testid="tab-bar"
-      className={`flex flex-none border-t border-border bg-surface px-2 pt-1.5 ${phoneOnly ? 'md:hidden' : ''}`}
+      className={`relative z-[1] flex flex-none border-t border-border bg-surface bg-[image:var(--sheen-lift)] px-2 pt-1.5 shadow-lift-up ${phoneOnly ? 'md:hidden' : ''}`}
       style={{ paddingBottom: inset ? 'max(8px, var(--safe-bottom))' : '8px' }}
     >
       {items.map(({ to, label: text, icon: Icon, end, also, lightsOn }) =>
