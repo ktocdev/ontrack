@@ -18,6 +18,14 @@ import { IconChevronDown } from './icons'
 // flex-none: inside a scrolling flex column an overflow-hidden card would otherwise shrink and clip its rows.
 const CARD = 'flex-none rounded-card border border-border bg-surface text-text'
 
+/**
+ * A ticket card lifts off what it sits on (the depth round, handoff/feedback-dec-1): shadow-lift
+ * and a faint sheen. Its corners are --ticket-radius where a panel sets it (radius-ticket in a
+ * restaurant's panel), else radius-card.
+ */
+export const LIFTED_TICKET =
+  'shadow-lift bg-[image:var(--sheen-lift)] rounded-[var(--ticket-radius,var(--radius-card))]!'
+
 export function Card({ className = '', children, ...rest }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div className={`${CARD} ${className}`} {...rest}>
