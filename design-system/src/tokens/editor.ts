@@ -144,6 +144,9 @@ export function resolveShadow(t: Token, th: Theme, edits: Edits): string {
   const neutralFrom = defaultBase('neutral', th)
   const neutralTo = baseOf(edits, th, 'neutral')
   if (shadowStrength === 1 && shadowSize === 1 && neutralFrom === neutralTo) return own
+  // A depth shadow (shadow-well, shadow-lift…) is built from --depth and the per-theme strengths, not a
+  // fixed color, so it is dialled by those tokens and left as written here.
+  if (own.includes('var(')) return own
   return splitTop(own)
     .map((layer) => {
       const color = /rgba?\([^)]*\)|#[0-9a-f]{3,8}/i.exec(layer)?.[0] ?? ''

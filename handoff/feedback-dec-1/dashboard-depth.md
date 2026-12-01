@@ -54,7 +54,7 @@ One number sets how deep everything is, so the whole app can be dialled up or do
   inset 0 2px 4px rgb(var(--shadow-rgb) / calc(0.45 * var(--heading-depth) * var(--shadow-k))),
   inset 0 1px 1px rgb(var(--shadow-rgb) / calc(0.35 * var(--heading-depth) * var(--shadow-k)));
 /* On var(--surface), like every lifted piece: white in light, a step above the well in dark */
---heading-count-bg: linear-gradient(180deg, rgb(255 255 255 / min(1, calc(0.035 * var(--heading-depth) * var(--highlight-k)))) 0%, rgb(255 255 255 / min(1, calc(0.01 * var(--heading-depth) * var(--highlight-k)))) 100%), var(--surface);
+--heading-count-bg: linear-gradient(180deg, rgb(255 255 255 / min(1, calc(0.035 * var(--heading-depth) * var(--highlight-k)))) 0%, rgb(255 255 255 / min(1, calc(0.01 * var(--heading-depth) * var(--highlight-k)))) 100%); /* drawn over var(--surface) */
 --shadow-heading-count:
   inset 0 1px 0 rgb(255 255 255 / min(1, calc(0.06 * var(--heading-depth) * var(--highlight-k)))),
   0 1px 1px rgb(var(--shadow-rgb) / calc(0.25 * var(--heading-depth) * var(--shadow-k))),

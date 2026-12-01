@@ -105,6 +105,16 @@ describe('shape, space and shadow', () => {
     expect(changedVars(e, 'light')['shadow-raised']).toBeUndefined()
     expect(changedVars(e, 'dark')['shadow-raised']).toBe('0 8px 24px -8px rgba(0, 0, 0, 0.3)')
   })
+
+  it('leaves the depth shadows to --depth', () => {
+    const e = emptyEdits()
+    e.dark.shadowStrength = 0.5
+    e.dark.shadowSize = 2
+    expect(changedVars(e, 'dark')['shadow-lift']).toBeUndefined()
+    expect(TOKEN.get('shadow-well')?.kind).toBe('shadow')
+    expect(TOKEN.get('shadow-well')?.light).toContain('inset 0 3px 6px rgb(var(--shadow-rgb)')
+    expect(TOKEN.get('surface-well')?.dark).toBe('#171d1b')
+  })
 })
 
 describe('export', () => {

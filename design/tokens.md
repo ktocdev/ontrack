@@ -73,9 +73,27 @@ Presets offered for new restaurants: Ocean `#0E7490`, Brick `#9B2C2C`, Walnut `#
 | `radius-pill` | 999px |
 | `radius-square` | 3px (restaurant square), 6px (tags) |
 | `radius-sheet` | 22px top corners |
+| `radius-group` | 8px (a restaurant panel on the dashboard) |
+| `radius-ticket` | 6px (a ticket card inside a restaurant panel) |
 | Tap target | 44px minimum; primary button 52px; secondary 48px |
 | Screen padding | 20px sides; 12 to 16px between cards |
 | Phone frame | 390 × 844, bottom nav 6px 8px 20px with the home-bar safe area added on device |
+
+## Depth
+
+Added Dec 1, 2026 (`handoff/feedback-dec-1/dashboard-depth.md`, which has every value). Containers press into the page and what you read or tap lifts off it: a restaurant's panel is a shallow well, its ticket cards lift out of it, and so do the header's buttons and the tab bar. Borders stay; the shadows are added to them. This replaces "a card is a surface with a 1px border, never a shadow".
+
+| Token | Light | Dark | Used for |
+| --- | --- | --- | --- |
+| `depth` | 0.25 | 0.25 | Scales every well and lift |
+| `heading-depth` | 0.6 | 0.6 | A restaurant heading's name and count rows |
+| `chip-depth` | 0.25 | 0.25 | The restaurant square's acrylic look |
+| `badge-depth` | 0.25 | 0.25 | The URGENT tag's and status pills' shadow |
+| `shadow-rgb` | `21 32 27` | `0 0 0` | Shadow color |
+| `shadow-k` / `highlight-k` | 0.4 / 8 | 1 / 1 | Shadow and white highlight strength |
+| `surface-well` | `#EAECE7` | `#171D1B` | A restaurant panel, a pressed button |
+
+Built from those: `shadow-well` (pressed in), `shadow-lift` and `shadow-lift-up` (lifted; up for the tab bar), `shadow-badge`, `shadow-heading-name` and `shadow-heading-count`, the `sheen-lift` gradient on a lifted surface, and the heading's `heading-name-bg` and `heading-count-bg`. Never write a shadow's numbers into a component; change a dial instead.
 
 ## Dark theme, proposed
 
