@@ -85,15 +85,15 @@ Added Dec 1, 2026 (`handoff/feedback-dec-1/dashboard-depth.md`, which has every 
 
 | Token | Light | Dark | Used for |
 | --- | --- | --- | --- |
-| `depth` | 0.25 | 0.25 | Scales every well and lift |
-| `heading-depth` | 0.6 | 0.6 | A restaurant heading's name and count rows |
-| `chip-depth` | 0.25 | 0.25 | The restaurant square's acrylic look |
-| `badge-depth` | 0.25 | 0.25 | The URGENT tag's and status pills' shadow |
+| `depth` | 0.65 | 0.25 | Scales every well and lift |
+| `heading-depth` | 0 | 0.6 | A restaurant heading's name and count rows (flat in light) |
+| `chip-depth` | 0.2 | 0.25 | The restaurant square's acrylic look |
+| `badge-depth` | 0.55 | 0.25 | The URGENT tag's and status pills' shadow |
 | `shadow-rgb` | `21 32 27` | `0 0 0` | Shadow color |
 | `shadow-k` / `highlight-k` | 0.4 / 8 | 1 / 1 | Shadow and white highlight strength |
 | `surface-well` | `#EAECE7` | `#171D1B` | A restaurant panel, a pressed button |
 
-Built from those: `shadow-well` (pressed in), `shadow-lift` and `shadow-lift-up` (lifted; up for the tab bar), `shadow-badge`, `shadow-heading-name` and `shadow-heading-count`, the `sheen-lift` gradient on a lifted surface, and the heading's `heading-name-bg` and `heading-count-bg`. Never write a shadow's numbers into a component; change a dial instead.
+Built from those: `shadow-well` (pressed in), `shadow-lift` and `shadow-lift-up` (lifted; up for the tab bar), `shadow-badge`, `shadow-heading-name` and `shadow-heading-count`, the `sheen-lift` gradient on a lifted surface, and the heading's `heading-name-bg` and `heading-count-bg`. A closed heading swaps its rows' depth: `heading-closed-name-bg`, `heading-closed-count-bg`, `heading-closed-count-edge`, `heading-closed-panel-border`, `shadow-heading-closed-name` and `shadow-heading-closed-count` (light: the name row on `bg`, the count row white with a `border` edge, the panel's border `#D3D7D2`; dark: the name row lifted on `surface`, the count row pressed in). Never write a shadow's numbers into a component; change a dial instead.
 
 ## Dark theme, proposed
 

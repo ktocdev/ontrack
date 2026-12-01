@@ -129,10 +129,10 @@
   /* Depth: containers press into the page, what you read or tap lifts off it */
   /* (handoff/feedback-dec-1) --depth scales every well and lift; the heading, chip and badge have
      their own dials. The shadow color and the shadow and highlight strengths are per theme. */
-  --depth: 0.25;
-  --heading-depth: 0.6; /* a restaurant heading's name and count rows */
-  --chip-depth: 0.25; /* the restaurant square's acrylic look; below 0 presses it in */
-  --badge-depth: 0.25; /* the URGENT tag and status pills */
+  --depth: 0.65;
+  --heading-depth: 0; /* a restaurant heading's name and count rows; flat in light */
+  --chip-depth: 0.2; /* the restaurant square's acrylic look; below 0 presses it in */
+  --badge-depth: 0.55; /* the URGENT tag and status pills */
   --shadow-rgb: 21 32 27; /* the text color, as the other shadows */
   --shadow-k: 0.4;
   --highlight-k: 8;
@@ -174,6 +174,18 @@
     rgb(255 255 255 / min(1, calc(0.035 * var(--heading-depth) * var(--highlight-k)))) 0%,
     rgb(255 255 255 / min(1, calc(0.01 * var(--heading-depth) * var(--highlight-k)))) 100%
   ); /* a restaurant heading's count row, over surface */
+  /* A closed restaurant heading: the name row lifted, the count row pressed in. Open, the name row
+     goes back to heading-name-bg and shadow-heading-name. */
+  --heading-closed-name-bg: var(--bg); /* under heading-count-bg's sheen */
+  --heading-closed-count-bg: var(--surface); /* white in light, pressed in like a text field */
+  --heading-closed-count-edge: var(--border); /* its sides and bottom; the divider is its top */
+  --heading-closed-panel-border: #d3d7d2; /* border 5% toward text: 1.3:1 on the name row, as dark has */
+  --shadow-heading-closed-name: inset 0 1px 0
+    rgb(255 255 255 / min(1, calc(0.06 * var(--heading-depth) * var(--highlight-k))));
+  --shadow-heading-closed-count:
+    inset 1px 0 0 var(--heading-closed-count-edge), inset -1px 0 0 var(--heading-closed-count-edge),
+    inset 0 -1px 0 var(--heading-closed-count-edge),
+    inset 0 1px 2px rgb(var(--shadow-rgb) / calc(0.25 * var(--heading-depth) * var(--shadow-k)));
 
   /* Restaurant accents (seeded; also stored per restaurant in the database) */
   --restaurant-federales-logan: #a3336d;
@@ -329,6 +341,16 @@
   --shadow-page: 0 2px 6px rgba(0, 0, 0, 0.4); /* derived: as segment and knob, deeper on dark */
 
   /* Depth: black shadows at full strength, faint highlights */
+  --depth: 0.25;
+  --heading-depth: 0.6;
+  --chip-depth: 0.25;
+  --badge-depth: 0.25;
+  --heading-closed-name-bg: var(--surface);
+  --heading-closed-count-bg: var(--heading-name-bg);
+  --heading-closed-count-edge: transparent;
+  --heading-closed-panel-border: var(--border);
+  --shadow-heading-closed-name: var(--shadow-heading-count);
+  --shadow-heading-closed-count: var(--shadow-heading-name);
   --shadow-rgb: 0 0 0;
   --shadow-k: 1;
   --highlight-k: 1;
@@ -485,6 +507,8 @@
   --shadow-badge: var(--shadow-badge);
   --shadow-heading-name: var(--shadow-heading-name);
   --shadow-heading-count: var(--shadow-heading-count);
+  --shadow-heading-closed-name: var(--shadow-heading-closed-name);
+  --shadow-heading-closed-count: var(--shadow-heading-closed-count);
 
   /* Layout */
   --spacing-screen: var(--screen-pad);

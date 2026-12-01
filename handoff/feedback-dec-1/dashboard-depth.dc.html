@@ -75,7 +75,7 @@ button{font-family:inherit}
             <span style="width: 8px; height: 8px; border-radius: 2.5px; background: {{ c.bg }}; box-shadow: {{ c.shadow }}"></span>
           </sc-for>
         </span>
-        All restaurants (4)
+        {{ allLabel }}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
       </button>
       <button type="button" aria-label="Account" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: {{ avatarFill }}; box-shadow: {{ raisedShadow }}; color: var(--info); font-size: 15px; font-weight: 700; cursor: pointer">BV</button>
@@ -117,10 +117,15 @@ button{font-family:inherit}
           </sc-if>
           <span style="position: relative; display: flex; align-items: center; gap: 12px; padding: 16px 16px; min-height: 60px; box-sizing: border-box; background: {{ r.countBg }}; box-shadow: {{ r.countShadow }}; border-radius: {{ r.countRadius }}">
             <span style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
-              <span style="font-size: 20px; font-weight: 600; line-height: 1.25; color: var(--text); white-space: nowrap">{{ r.openLabel }}</span>
-              <sc-if value="{{ r.hasUrgent }}" hint-placeholder-val="{{ false }}">
-                <span style="font-size: 20px; line-height: 1.25; color: var(--text-secondary)">·</span>
-                <span style="font-size: 20px; font-weight: 600; line-height: 1.25; color: var(--urgent); white-space: nowrap">{{ r.urgentLabel }}</span>
+              <span style="font-size: {{ r.countSize }}; font-weight: 600; line-height: 1.25; color: var(--text); white-space: nowrap">{{ r.openLabel }}</span>
+              <sc-if value="{{ r.urgentText }}" hint-placeholder-val="{{ false }}">
+                <span style="margin-left: auto; font-size: {{ r.countSize }}; font-weight: 600; line-height: 1.25; color: var(--urgent); white-space: nowrap">{{ r.urgentLabel }}</span>
+              </sc-if>
+              <sc-if value="{{ r.urgentBadge }}" hint-placeholder-val="{{ false }}">
+                <span style="margin-left: auto; background: var(--urgent); color: #ffffff; font-size: 14px; font-weight: 700; line-height: 1.2; letter-spacing: 0.04em; padding: 5px 10px; border-radius: var(--radius-chip); box-shadow: {{ r.badgeShadow }}; white-space: nowrap">{{ r.urgentUpper }}</span>
+              </sc-if>
+              <sc-if value="{{ r.urgentChip }}" hint-placeholder-val="{{ false }}">
+                <span style="margin-left: auto; background: var(--status-open-bg); color: var(--status-open-text); font-size: 14px; font-weight: 600; line-height: 1.2; padding: 5px 11px; border-radius: var(--radius-pill); box-shadow: {{ r.badgeShadow }}; white-space: nowrap">{{ r.urgentLabel }}</span>
               </sc-if>
             </span>
           </span>
@@ -137,7 +142,7 @@ button{font-family:inherit}
                   <span style="font-family: var(--font-mono); font-size: 12px; font-weight: 500; line-height: 1.3; color: var(--text-muted); flex: 1">{{ t.id }}</span>
                   <span style="display: inline-flex; align-items: center; gap: 6px; background: var(--status-open-bg); color: var(--status-open-text); font-size: 14px; font-weight: 600; padding: 5px 11px; border-radius: var(--radius-pill); box-shadow: {{ r.badgeShadow }}">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle></svg>
-                    Open
+                    {{ r.statusLabel }}
                   </span>
                 </div>
                 <h3 style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--text)">{{ t.title }}</h3>
@@ -179,7 +184,7 @@ button{font-family:inherit}
   </nav>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;panelStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Restaurant tint&quot;,&quot;Neutral&quot;],&quot;default&quot;:&quot;Neutral&quot;,&quot;section&quot;:&quot;Group panels&quot;},&quot;tintStrength&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0.04,&quot;max&quot;:0.24,&quot;step&quot;:0.01,&quot;default&quot;:0.09,&quot;section&quot;:&quot;Group panels&quot;},&quot;groupRadius&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:32,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;,&quot;default&quot;:8,&quot;section&quot;:&quot;Corners&quot;},&quot;ticketRadius&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:28,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;,&quot;default&quot;:6,&quot;section&quot;:&quot;Corners&quot;},&quot;depth&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:1.5,&quot;step&quot;:0.05,&quot;default&quot;:0.25,&quot;section&quot;:&quot;Depth&quot;},&quot;ticketList&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Gap above&quot;,&quot;Match name row&quot;],&quot;default&quot;:&quot;Match name row&quot;,&quot;section&quot;:&quot;Group panels&quot;},&quot;headingRule&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;Group panels&quot;},&quot;greeting&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;Header&quot;},&quot;badgeShadow&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:1,&quot;step&quot;:0.05,&quot;default&quot;:0.25,&quot;section&quot;:&quot;Depth&quot;},&quot;beads&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;Header&quot;},&quot;headingDepth&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:1.5,&quot;step&quot;:0.05,&quot;default&quot;:0.6,&quot;section&quot;:&quot;Depth&quot;},&quot;chipDepth&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:-1,&quot;max&quot;:1,&quot;step&quot;:0.05,&quot;default&quot;:0.25,&quot;section&quot;:&quot;Depth&quot;},&quot;bgStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;None&quot;,&quot;Your curve&quot;,&quot;Angle&quot;,&quot;Arc&quot;,&quot;Wave&quot;,&quot;Bands&quot;,&quot;Contour lines&quot;,&quot;Wires&quot;],&quot;default&quot;:&quot;None&quot;,&quot;section&quot;:&quot;Background&quot;},&quot;bgTint&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#162823&quot;,&quot;options&quot;:[&quot;#162823&quot;,&quot;#1a2f29&quot;,&quot;#1a2533&quot;,&quot;#1b2220&quot;],&quot;section&quot;:&quot;Background&quot;},&quot;edgeLine&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;Background&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Dark&quot;,&quot;Light&quot;],&quot;default&quot;:&quot;Dark&quot;,&quot;section&quot;:&quot;Theme&quot;},&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;panelStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Restaurant tint&quot;,&quot;Neutral&quot;],&quot;default&quot;:&quot;Neutral&quot;,&quot;section&quot;:&quot;Group panels&quot;},&quot;tintStrength&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0.04,&quot;max&quot;:0.24,&quot;step&quot;:0.01,&quot;default&quot;:0.09,&quot;section&quot;:&quot;Group panels&quot;},&quot;groupRadius&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:32,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;,&quot;default&quot;:8,&quot;section&quot;:&quot;Corners&quot;},&quot;ticketRadius&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:28,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;,&quot;default&quot;:6,&quot;section&quot;:&quot;Corners&quot;},&quot;depth&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:1.5,&quot;step&quot;:0.05,&quot;default&quot;:0.25,&quot;section&quot;:&quot;Depth&quot;},&quot;ticketList&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Gap above&quot;,&quot;Match name row&quot;],&quot;default&quot;:&quot;Match name row&quot;,&quot;section&quot;:&quot;Group panels&quot;},&quot;headingRule&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;Group panels&quot;},&quot;greeting&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;Header&quot;},&quot;badgeShadow&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:1,&quot;step&quot;:0.05,&quot;default&quot;:0.25,&quot;section&quot;:&quot;Depth&quot;},&quot;beads&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;Header&quot;},&quot;headingDepth&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:1.5,&quot;step&quot;:0.05,&quot;default&quot;:0.6,&quot;section&quot;:&quot;Depth&quot;},&quot;chipDepth&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:-1,&quot;max&quot;:1,&quot;step&quot;:0.05,&quot;default&quot;:0.25,&quot;section&quot;:&quot;Depth&quot;},&quot;bgStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;None&quot;,&quot;Your curve&quot;,&quot;Angle&quot;,&quot;Arc&quot;,&quot;Wave&quot;,&quot;Bands&quot;,&quot;Contour lines&quot;,&quot;Wires&quot;],&quot;default&quot;:&quot;Your curve&quot;,&quot;section&quot;:&quot;Background&quot;},&quot;bgTint&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#162823&quot;,&quot;options&quot;:[&quot;#162823&quot;,&quot;#1a2f29&quot;,&quot;#1a2533&quot;,&quot;#1b2220&quot;],&quot;section&quot;:&quot;Background&quot;},&quot;edgeLine&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;Background&quot;},&quot;countSize&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:13,&quot;max&quot;:24,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;,&quot;default&quot;:20,&quot;section&quot;:&quot;Group panels&quot;},&quot;titleCase&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;Group panels&quot;},&quot;countWord&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;6 open&quot;,&quot;6 tickets&quot;],&quot;default&quot;:&quot;6 open&quot;,&quot;section&quot;:&quot;Group panels&quot;},&quot;countBorder&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:0.6,&quot;step&quot;:0.02,&quot;default&quot;:0.1,&quot;section&quot;:&quot;Group panels&quot;},&quot;urgentStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Text&quot;,&quot;Badge&quot;,&quot;Soft chip&quot;],&quot;default&quot;:&quot;Text&quot;,&quot;section&quot;:&quot;Group panels&quot;},&quot;closedHeading&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Name pressed, count raised&quot;,&quot;Name raised, count pressed&quot;],&quot;default&quot;:&quot;Name raised, count pressed&quot;,&quot;section&quot;:&quot;Group panels&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Dark&quot;,&quot;Light&quot;],&quot;default&quot;:&quot;Light&quot;,&quot;section&quot;:&quot;Theme&quot;},&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844}}">
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -226,9 +231,14 @@ class Component extends DCLogic {
   renderVals() {
     // OnTrack dark tokens used in computed styles (same values as the :root block)
     const light = (this.props.theme ?? 'Dark') === 'Light';
+    const urgentStyle = this.props.urgentStyle ?? 'Text';
+    const titleCase = !!(this.props.titleCase ?? true); // "All Restaurants" only: the one title-case exception
+    const countBorder = this.props.countBorder ?? 0.1; // light: 0 is border, 0.1 is about border-strong
+    const countTickets = (this.props.countWord ?? '6 open') === '6 tickets';
+    const closedSwap = (this.props.closedHeading ?? 'Name pressed, count raised') === 'Name raised, count pressed';
     const themeClass = light ? 'ot-light' : 'ot-dark';
     const T = light
-      ? { surface: '#ffffff', border: '#dde1dc', well: '#eaece7' /* proposed --surface-well */, brand: '#12634f', brandStrong: '#0b4537', textFaint: '#3f4944', infoTintFaint: '#f5f8fd' }
+      ? { bg: '#f3f4f1', surface: '#ffffff', border: '#dde1dc', borderStrong: '#c9cfca', well: '#eaece7' /* proposed --surface-well */, brand: '#12634f', brandStrong: '#0b4537', textFaint: '#3f4944', infoTintFaint: '#f5f8fd' }
       : { surface: '#1b2220', border: '#2e3835', well: '#171d1b' /* proposed --surface-well */, brand: '#3ea583', brandStrong: '#5cbf9e', textFaint: '#c2c9c5', infoTintFaint: '#1a2533' };
     // Shadows: black in dark; the text color at lower alpha in light (as the system's shadows do). Highlights: white, stronger in light.
     const SH = light ? '21,32,27' : '0,0,0';
@@ -265,17 +275,26 @@ class Component extends DCLogic {
     ];
     const restaurants = data.map((r) => {
       const expanded = !!this.state.open[r.key];
+      const swap = closedSwap && !expanded;
+      const countSize = (this.props.countSize ?? 20) + 'px';
+      const cbc = this.mix('#15201b', T.border, countBorder);
       return {
         name: r.name,
         color: r.color,
         expanded,
         collapsed: !expanded,
         chevron: expanded ? 'rotate(180deg)' : 'none',
-        openLabel: r.open + ' open',
+        openLabel: countTickets ? r.open + (r.open === 1 ? ' ticket' : ' tickets') : r.open + ' open',
+        statusLabel: countTickets ? 'Not started' : 'Open',
         hasUrgent: r.urgent > 0,
         urgentLabel: r.urgent + ' urgent',
+        countSize,
+        urgentUpper: r.urgent + ' URGENT',
+        urgentText: r.urgent > 0 && urgentStyle === 'Text',
+        urgentBadge: r.urgent > 0 && urgentStyle === 'Badge',
+        urgentChip: r.urgent > 0 && urgentStyle === 'Soft chip',
         panelBg: tinted ? this.mix(r.color, T.well, s) : T.well,
-        panelBorder: tinted ? this.mix(r.color, T.well, Math.min(s * 2.6, 0.6)) : T.border,
+        panelBorder: tinted ? this.mix(r.color, T.well, Math.min(s * 2.6, 0.6)) : (swap && light ? '#d3d7d2' /* border 5% toward text: the same 1.3:1 against the name row as dark has */ : T.border),
         cardBg: tinted ? this.mix(r.color, T.surface, s * 0.45) : T.surface,
         cardBorder: tinted ? this.mix(r.color, T.border, s * 0.9) : T.border,
         panelShadow: 'inset 0 3px 6px rgba(' + SH + ',' + sa(al(0.55)) + '), inset 0 1px 2px rgba(' + SH + ',' + sa(al(0.5)) + '), inset 0 -1px 0 rgba(255,255,255,' + ha(al(0.06)) + '), 0 1px 0 rgba(255,255,255,' + ha(al(0.04)) + ')',
@@ -285,13 +304,13 @@ class Component extends DCLogic {
         ticketRadius,
         nameRadius: inner + ' ' + inner + ' 0 0',
         countRadius: expanded ? '0' : '0 0 ' + inner + ' ' + inner,
-        nameBg: 'rgba(' + SH + ',' + sa(hd(0.22)) + ')',
+        nameBg: swap ? 'linear-gradient(180deg, rgba(255,255,255,' + ha(hd(0.035)) + ') 0%, rgba(255,255,255,' + ha(hd(0.01)) + ') 100%), ' + (light ? T.bg /* a step under the white count row */ : T.surface) : 'rgba(' + SH + ',' + sa(hd(0.22)) + ')',
         listBg: (this.props.ticketList ?? 'Match name row') === 'Match name row' ? 'rgba(' + SH + ',' + sa(hd(0.22)) + ')' : 'transparent',
         listRadius: '0 0 ' + inner + ' ' + inner,
         listPad: (this.props.ticketList ?? 'Match name row') === 'Match name row' ? '0 10px 10px' : '10px 10px 10px',
-        nameShadow: 'inset 0 2px 4px rgba(' + SH + ',' + sa(hd(0.45)) + '), inset 0 1px 1px rgba(' + SH + ',' + sa(hd(0.35)) + ')',
-        countBg: 'linear-gradient(180deg, rgba(255,255,255,' + ha(hd(0.035)) + ') 0%, rgba(255,255,255,' + ha(hd(0.01)) + ') 100%), ' + T.surface,
-        countShadow: 'inset 0 1px 0 rgba(255,255,255,' + ha(hd(0.06)) + '), 0 1px 1px rgba(' + SH + ',' + sa(hd(0.25)) + '), 0 2px 5px rgba(' + SH + ',' + sa(hd(0.2)) + ')',
+        nameShadow: swap ? (light ? 'inset 0 1px 0 rgba(255,255,255,' + ha(hd(0.06)) + ')' /* no drop shadow onto the divider */ : 'inset 0 1px 0 rgba(255,255,255,' + ha(hd(0.06)) + '), 0 1px 1px rgba(' + SH + ',' + sa(hd(0.25)) + '), 0 2px 5px rgba(' + SH + ',' + sa(hd(0.2)) + ')') : 'inset 0 2px 4px rgba(' + SH + ',' + sa(hd(0.45)) + '), inset 0 1px 1px rgba(' + SH + ',' + sa(hd(0.35)) + ')',
+        countBg: swap ? (light ? T.surface /* white, pressed in like a text field */ : 'rgba(' + SH + ',' + sa(hd(0.22)) + ')') : 'linear-gradient(180deg, rgba(255,255,255,' + ha(hd(0.035)) + ') 0%, rgba(255,255,255,' + ha(hd(0.01)) + ') 100%), ' + T.surface,
+        countShadow: swap ? (light ? 'inset 1px 0 0 ' + cbc + ', inset -1px 0 0 ' + cbc + ', inset 0 -1px 0 ' + cbc + ', inset 0 1px 2px rgba(' + SH + ',' + sa(hd(0.25)) + ')' /* sides and bottom only: the divider is the top edge */ : 'inset 0 2px 4px rgba(' + SH + ',' + sa(hd(0.45)) + '), inset 0 1px 1px rgba(' + SH + ',' + sa(hd(0.35)) + ')') : 'inset 0 1px 0 rgba(255,255,255,' + ha(hd(0.06)) + '), 0 1px 1px rgba(' + SH + ',' + sa(hd(0.25)) + '), 0 2px 5px rgba(' + SH + ',' + sa(hd(0.2)) + ')',
         badgeShadow,
         chipBg: this.chip(r.color, cd).bg,
         chipShadow: this.chip(r.color, cd).shadow,
@@ -313,7 +332,7 @@ class Component extends DCLogic {
     const edgeStroke = (this.props.edgeLine ?? true) ? this.rgba(T.brand, 0.3) : 'none';
     const bandFill = this.rgba(T.brand, 0.18);
     const lineStroke = this.rgba(T.brand, 0.18);
-    return { themeClass, headingRule, headingGap, bg, bgTint, edgeStroke, bandFill, lineStroke, restaurants, greeting, notGreeting: !greeting, switcherChips, navShadow, navFill,
+    return { allLabel: titleCase ? 'All Restaurants (4)' : 'All restaurants (4)', themeClass, headingRule, headingGap, bg, bgTint, edgeStroke, bandFill, lineStroke, restaurants, greeting, notGreeting: !greeting, switcherChips, navShadow, navFill,
       menuOpen: !!this.state.menu,
       toggleMenu: () => this.setState({ menu: !this.state.menu }),
       raisedShadow,
