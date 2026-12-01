@@ -73,8 +73,8 @@ export function RestaurantGroup({
       >
         <span className="text-20 leading-[1.25] font-semibold whitespace-nowrap text-text">{openCount} open</span>
         {urgentCount > 0 && (
-          <span className="ml-auto rounded-chip bg-urgent px-2.5 py-[5px] text-14 leading-[1.2] font-bold tracking-[0.04em] whitespace-nowrap text-white shadow-badge">
-            {urgentCount} URGENT
+          <span className="ml-auto rounded-chip bg-urgent px-2.5 py-[5px] text-14 leading-[1.2] font-bold tracking-[0.04em] whitespace-nowrap text-white uppercase shadow-badge">
+            {urgentCount} urgent
           </span>
         )}
       </span>
