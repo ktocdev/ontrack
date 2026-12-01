@@ -875,6 +875,7 @@ A design round on the Ops dashboard, worked out on the canvas (https://claude.ai
 - **Restaurant heading.** One button in three parts: a pressed-in name row (the restaurant's square at 20px with an acrylic look, the name at 18px in `text-secondary`, the chevron at its end), a full-width divider, and a lifted count row ("6 open · 1 urgent" at 20px, the count in `text`). Open, the divider and the counts hide and the tickets follow the name. The panel is a neutral well (`surface-well`); the restaurant's color is its square only, so OT-172's tint is no longer the default. New `radius-group` (8) and `radius-ticket` (6) for the panel and its cards; every other card keeps `radius-card`
 - **Lifted cards and badges.** Ticket cards take `shadow-lift` and a faint sheen; the URGENT tag and every status pill take `shadow-badge`. These are shared components, so Walkthroughs and Equipment pick them up where they use them, and nothing else there changes in this round
 - **Header and tab bar.** The dashboard greets the person by first name (`type-h1`) in place of "Dashboard"; the ⋯ button and the avatar lift, and ⋯ presses in while its menu is open; the All restaurants grid takes the acrylic squares; the tab bar lifts above the list
+- **Words (added Dec 1, 2026).** A restaurant's count says what it counts: "6 tickets" ("1 ticket"), not "6 open", since it holds every ticket that isn't closed, whatever its status. The Open status, which means no one has started on it, is renamed Not started wherever a status pill or status choice shows it, so "open" no longer means two things. The app's other uses of open for not closed (Open tickets, the Closed tab, leadership's Open card) stay. Tried on the canvas as the Count word option
 - **Still open.** A shape behind the header (Arc or Bands on the canvas's Shortlist page) is decided later. Once merged, the design system is re-synced from `main` so its tokens and README match
 
 **Pull requests**
@@ -887,6 +888,7 @@ A design round on the Ops dashboard, worked out on the canvas (https://claude.ai
 | OT-184 | Lifted ticket cards (`radius-ticket` inside a panel) and badges; Walkthroughs and Equipment checked in both themes |
 | OT-185 | Header and tab bar: the greeting, the lifted ⋯ (pressed while open) and avatar, the acrylic All restaurants grid, the lifted tab bar |
 | OT-186 | Design system re-synced from `main`; its README's elevation and restaurant-name rules |
+| OT-187 | Words: "6 tickets" on a restaurant's count; the Open status renamed Not started on every pill and status choice; tests that name it |
 
 ## Later
 

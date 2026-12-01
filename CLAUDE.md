@@ -182,6 +182,7 @@ The plan's After Phase 8 · Dashboard depth section says what ships, one PR each
 | OT-184 | Lifted ticket cards and badges; Walkthroughs and Equipment checked |
 | OT-185 | Header (greeting, lifted ⋯ and avatar, acrylic grid) and the lifted tab bar |
 | OT-186 | Design system re-synced from `main`; its README's rules |
+| OT-187 | "6 tickets" on a restaurant's count; the Open status renamed Not started |
 
 ## Second round of feedback after Phase 8, for the record
 
