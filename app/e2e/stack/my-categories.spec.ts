@@ -1,5 +1,5 @@
 import { createECDH, randomBytes } from 'node:crypto'
-import { expect, test, type APIRequestContext, type Browser, type TestInfo } from '@playwright/test'
+import { expect, test, type APIRequestContext, type Browser, type Page, type TestInfo } from '@playwright/test'
 import { signIn, tokenFor, openRestaurants } from './helpers'
 
 /**
@@ -72,6 +72,10 @@ async function sent(request: APIRequestContext, email: string, id: string) {
 const eventually = (fn: () => Promise<string[]>, want: string[]) =>
   expect.poll(fn, { timeout: 20_000, intervals: [500] }).toEqual(want)
 
+/** The next write to the person's area settings, once the database has answered it. */
+const savedPrefs = (page: Page) =>
+  page.waitForResponse((r) => r.url().includes('/rest/v1/area_prefs') && r.request().method() !== 'GET' && r.ok())
+
 test('hidden categories stay off the dashboard until Show all, and My categories changes them', async ({
   page,
 }, testInfo) => {
@@ -138,8 +142,12 @@ test('hidden categories stay off the dashboard until Show all, and My categories
   // The switch on a row turns it all on or off at once (OT-119), and stays after a reload.
   const backSwitch = back.getByRole('switch', { name: 'All of Back of House' })
   await expect(backSwitch).not.toBeChecked()
+  // The switch shows the change at once and saves after, so wait for the save before reloading,
+  // or WebKit can cancel it with the reload.
+  let saved = savedPrefs(page)
   await backSwitch.click()
   await expect(allBack).toHaveAccessibleName(/Notify all · Shown/)
+  await saved
   await page.reload()
   await expect(backSwitch).toBeChecked()
   await testInfo.attach('switches', { body: await page.screenshot(), contentType: 'image/png' })
@@ -147,8 +155,10 @@ test('hidden categories stay off the dashboard until Show all, and My categories
   await openRestaurants(page)
   await expect(fridge).toBeVisible()
   await page.goto('/profile/categories')
+  saved = savedPrefs(page)
   await backSwitch.click()
   await expect(allBack).toHaveAccessibleName(/Notify off · Hidden/)
+  await saved
   await page.reload()
   await expect(backSwitch).not.toBeChecked()
 })

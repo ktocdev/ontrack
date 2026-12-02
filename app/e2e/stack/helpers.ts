@@ -84,6 +84,28 @@ export async function openRestaurants(page: Page) {
   await expect(closed).toHaveCount(0)
 }
 
+/**
+ * A restaurant row's label on the dashboard or leadership's list, "Porter, 3 tickets, 1 urgent",
+ * read from its end so a restaurant's name can say anything. A label of another shape, or a
+ * count that disagrees with its word ("1 tickets", "0 ticket"), fails the test rather than
+ * counting as nothing.
+ */
+export function rowCounts(label: string) {
+  const m = /^(.+), (\d+) (tickets?)(?:, (\d+) urgent)?$/.exec(label)
+  if (!m) throw new Error(`not a restaurant row's label: ${label}`)
+  const tickets = Number(m[2])
+  if ((tickets === 1) !== (m[3] === 'ticket')) throw new Error(`count and word disagree: ${label}`)
+  return { name: m[1]!, tickets, urgent: Number(m[4] ?? 0) }
+}
+
+/** Every restaurant row on the page, in order, read by `rowCounts`. */
+export async function restaurantRows(page: Page) {
+  const labels = await page
+    .locator('section > h2 > button')
+    .evaluateAll((els) => els.map((e) => e.getAttribute('aria-label') ?? ''))
+  return labels.map(rowCounts)
+}
+
 /** Sign in through the real form and wait for the role's home screen. */
 export async function signIn(page: Page, email: string, password = SEED_PASSWORD) {
   await page.goto('/sign-in')

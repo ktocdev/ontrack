@@ -9,7 +9,7 @@ import type { CSSProperties } from 'react'
  *
  * Since the depth round (handoff/feedback-dec-1) it has an acrylic look, raised and a
  * little shiny, mixed from its own color (data, not a token) and scaled by --chip-depth:
- * the `restaurant-square` utility in index.css, with smaller offsets below 12px.
+ * the `restaurant-square` utility in index.css, with half the offsets below 12px (`--sq-scale`).
  */
 
 export function RestaurantSquare({
@@ -25,10 +25,10 @@ export function RestaurantSquare({
     width: size,
     height: size,
     '--sq': color,
+    '--sq-scale': size >= 12 ? 1 : 0.5,
     borderRadius: size >= 20 ? 5 : size >= 14 ? 4 : size >= 12 ? 3 : 2,
   } as CSSProperties
-  const look = size >= 12 ? 'restaurant-square' : 'restaurant-square-sm'
-  return <span aria-hidden="true" className={`inline-block flex-none ${look} ${className}`} style={style} />
+  return <span aria-hidden="true" className={`restaurant-square inline-block flex-none ${className}`} style={style} />
 }
 
 type Props = {
@@ -67,7 +67,11 @@ export function AllRestaurantsSquare({ colors, className = '' }: { colors: strin
       style={{ gridTemplateColumns: 'repeat(2, 5px)', width: 11, height: 11 }}
     >
       {colors.slice(0, 4).map((c, i) => (
-        <span key={i} className="restaurant-square-sm" style={{ '--sq': c, borderRadius: 1.5 } as CSSProperties} />
+        <span
+          key={i}
+          className="restaurant-square"
+          style={{ '--sq': c, '--sq-scale': 0.5, borderRadius: 1.5 } as CSSProperties}
+        />
       ))}
     </span>
   )

@@ -1,4 +1,4 @@
-import { Card, CardLink, LIFTED_TICKET } from './Card'
+import { Card, CardLink } from './Card'
 import { RestaurantName } from './RestaurantName'
 import { NEW_RING, useNewTicket } from './newTicket'
 import { StatusPill, UrgentTag, WalkthroughTag, type PillStatus } from './Pill'
@@ -84,10 +84,12 @@ export function OpsTicketCard({
     </div>
   )
   return to ? (
-    <CardLink to={to} className={`flex-none text-text no-underline hover:text-text ${LIFTED_TICKET} ${ring}`}>
+    <CardLink to={to} lifted className={`text-text no-underline hover:text-text ${ring}`}>
       {body}
     </CardLink>
   ) : (
-    <Card className={`flex-none ${LIFTED_TICKET} ${ring}`}>{body}</Card>
+    <Card lifted className={ring}>
+      {body}
+    </Card>
   )
 }

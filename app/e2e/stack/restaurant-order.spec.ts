@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { signIn } from './helpers'
+import { restaurantRows, signIn } from './helpers'
 
 /**
  * Sort restaurants on the Ops dashboard (OT-173): Most urgent, Ticket count, or Custom
@@ -9,12 +9,8 @@ import { signIn } from './helpers'
 
 const BERT_ID = '22222222-2222-4222-8222-000000000003'
 
-/** The restaurants' rows on the dashboard, in order, as their labels ("Porter, 3 tickets, 1 urgent"). */
-const rowLabels = (page: Page) =>
-  page.locator('section > h2 > button').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label') ?? ''))
-const labels = async (page: Page) => (await rowLabels(page)).map((l) => l.split(', ')[0])
-const count = (label: string, what: 'tickets' | 'urgent') =>
-  Number(label.match(new RegExp(`, (\\d+) ${what === 'tickets' ? 'tickets?' : what}`))?.[1] ?? 0)
+/** The restaurants' names on the dashboard, in order. */
+const labels = async (page: Page) => (await restaurantRows(page)).map((r) => r.name)
 
 async function dashboard(page: Page) {
   await expect(page.getByRole('button', { name: /^Porter, \d+ tickets?/ })).toBeVisible()
@@ -40,7 +36,7 @@ test('Most urgent to begin with, and Ticket count is remembered', async ({ page 
   await expect(sheet.getByRole('radio', { name: /Ticket count/ })).toHaveAttribute('aria-checked', 'true')
   await sheet.getByRole('button', { name: 'Done' }).click()
   await expect(sheet).toHaveCount(0)
-  const open = (await rowLabels(page)).map((l) => count(l, 'tickets'))
+  const open = (await restaurantRows(page)).map((r) => r.tickets)
   expect(open).toEqual([...open].sort((a, b) => b - a))
 
   await page.reload()

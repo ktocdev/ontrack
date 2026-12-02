@@ -131,7 +131,7 @@
      their own dials. The shadow color and the shadow and highlight strengths are per theme. */
   --depth: 0.6;
   --heading-depth: 0.4; /* a restaurant heading's name and count rows */
-  --chip-depth: 0.25; /* the restaurant square's acrylic look; below 0 presses it in */
+  --chip-depth: 0.25; /* the restaurant square's acrylic look; 0 is flat (pressed in below 0 is not built) */
   --badge-depth: 0.55; /* the URGENT tag and status pills */
   --shadow-rgb: 21 32 27; /* the text color, as the other shadows */
   --shadow-k: 0.4;
@@ -192,11 +192,6 @@
   --restaurant-federales-west-loop: #6b3fa0;
   --restaurant-ranallis-logan: #1b4f91;
   --restaurant-porter: #9a6a00;
-
-  /* Restaurant panels: how much of a restaurant's own color (data, not a token) tints its
-     panel on the dashboard and its edge, mixed into the page and the border */
-  --restaurant-panel-mix: 10%;
-  --restaurant-panel-edge-mix: 26%;
 
   /* Restaurant color presets offered on Add restaurant */
   --preset-ocean: #0e7490;
@@ -328,8 +323,6 @@
   --toast-action: var(--brand-fill); /* derived: the toast turns light in dark mode */
 
   --square-outline: rgba(238, 241, 238, 0.22);
-  --restaurant-panel-mix: 16%; /* derived: a dark page needs more of the color to show it */
-  --restaurant-panel-edge-mix: 36%; /* derived */
 
   /* derived: on a dark screen the scrim and shadows go black and a little stronger */
   --scrim: rgba(0, 0, 0, 0.6);

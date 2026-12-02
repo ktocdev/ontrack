@@ -43,26 +43,41 @@ export function findBlock(src: string, selector: string): { start: number; end: 
 
 const DECL = /^\s*--([\w-]+):\s*(.+?);\s*(?:\/\*\s*(.*?)\s*\*\/)?\s*$/
 const HEADING = /^\s*\/\*\s*(.+?)\s*\*\/\s*$/
+/** A declaration's end: its `;`, then maybe a note in a comment. */
+const END = /;\s*(\/\*.*\*\/)?\s*$/
+const dropComments = (s: string) => s.replace(/\/\*.*?\*\//g, ' ')
 
+/**
+ * Declarations in a block, one per `--name: value;`, each under the last heading comment.
+ * Prettier wraps a long value (the depth shadows) over several lines, starting on the line
+ * after the name: those are joined into one, a comment inside them dropped, and the note after
+ * the last line's `;` kept. Lines inside a block comment are skipped, a commented-out
+ * declaration too.
+ */
 export function parseDecls(body: string): Decl[] {
   const out: Decl[] = []
   let group = 'Other'
   let inComment = false
-  // Prettier wraps a long value (the depth shadows) over several lines: join them into one.
   let pending: string | null = null
   for (const raw of body.split('\n')) {
     let line = raw
     if (pending !== null) {
-      pending += ' ' + line.trim()
-      if (!/;\s*(\/\*.*\*\/)?\s*$/.test(line)) continue
-      line = pending.replace(/\(\s+/g, '(').replace(/\s+\)/g, ')')
+      const end = END.exec(line)
+      if (!end) {
+        pending += ' ' + dropComments(line).trim()
+        continue
+      }
+      line = `${pending} ${dropComments(line.slice(0, end.index)).trim()}${line.slice(end.index)}`
+        .replace(/\(\s+/g, '(')
+        .replace(/\s+\)/g, ')')
+        .replace(/\s+,/g, ',')
+        .replace(/:\s+/, ': ')
       pending = null
-    } else if (/^\s*--[\w-]+:/.test(line) && !/;\s*(\/\*.*\*\/)?\s*$/.test(line)) {
-      pending = line
-      continue
-    }
-    if (inComment) {
+    } else if (inComment) {
       if (line.includes('*/')) inComment = false
+      continue
+    } else if (/^\s*--[\w-]+:/.test(line) && !END.test(line)) {
+      pending = dropComments(line).trimEnd()
       continue
     }
     const decl = DECL.exec(line)
@@ -77,6 +92,7 @@ export function parseDecls(body: string): Decl[] {
     }
     if (line.trim().startsWith('/*') && !line.includes('*/')) inComment = true
   }
+  if (pending !== null) throw new Error(`tokens.css: a declaration never ends: ${pending.slice(0, 60)}`)
   return out
 }
 
