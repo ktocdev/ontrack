@@ -83,7 +83,7 @@ async function dashboard(page: Page) {
   const rows = await page
     .locator('section > h2 > button')
     .evaluateAll((els) => els.map((e) => e.getAttribute('aria-label') ?? ''))
-  const open = rows.reduce((n, label) => n + Number(label.match(/, (\d+) open/)?.[1] ?? 0), 0)
+  const open = rows.reduce((n, label) => n + Number(label.match(/, (\d+) tickets?/)?.[1] ?? 0), 0)
   const urgent = (await page.getByRole('link', { name: /OT-\d+/ }).allTextContents()).filter((t) =>
     t.includes('URGENT'),
   ).length
