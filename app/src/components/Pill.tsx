@@ -18,7 +18,7 @@ import {
 export type PillStatus = TicketStatus | 'fixed'
 
 const STATUS: Record<PillStatus, { label: string; cls: string; Icon: (p: { size?: number }) => ReactNode }> = {
-  open: { label: 'Open', cls: 'bg-status-open-bg text-status-open-text', Icon: IconStatusOpen },
+  open: { label: 'Not started', cls: 'bg-status-open-bg text-status-open-text', Icon: IconStatusOpen },
   in_progress: {
     label: 'In progress',
     cls: 'bg-status-progress-bg text-status-progress-text',

@@ -345,7 +345,7 @@ export function KitPage() {
                 <RestaurantName name="Porter" color="#9A6A00" variant="row" />
                 <span className="flex items-center gap-1.5 text-14 font-semibold">
                   <AllRestaurantsSquare colors={MOCK_RESTAURANTS.map((r) => r.color)} />
-                  All restaurants (4)
+                  All Restaurants (4)
                 </span>
                 <span className="flex items-center gap-3 text-15 font-semibold">
                   <RestaurantSquare color={MOCK_RESTAURANTS[0]!.color} size={14} />

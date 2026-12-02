@@ -2,7 +2,7 @@ OnTrack is a phone-first app for equipment and repair tickets across a restauran
 
 ## Content
 
-- **Plain words, sentence case.** Buttons, titles and menu items in sentence case: "Create ticket", "Close ticket", "View closed tickets". Never title case, never all caps except the eyebrow and tag styles.
+- **Plain words, sentence case.** Buttons, titles and menu items in sentence case: "Create ticket", "Close ticket", "View closed tickets". Never title case, never all caps except the eyebrow and tag styles. The one exception is the restaurant picker's "All Restaurants", in title case, since it names the whole group.
 - **Say "you".** "You'll get a notification when work starts." The app never says "I" or "we".
 - **A button is the action it takes.** "Save changes", "Reopen ticket", "Invite people", not "OK" or "Submit". While it works, say so: "Saving…", "Updating…".
 - **Say what happened and what happens next.** "Reopened and sent to Ops. You'll get a notification when work starts."

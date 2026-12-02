@@ -77,13 +77,13 @@ async function overview(lee: Page) {
 /** Bert's dashboard, every restaurant: each restaurant's open count (OT-168's rows), and the urgent cards. */
 async function dashboard(page: Page) {
   await page.goto('/ops')
-  await expect(page.getByText(/All restaurants \(\d+\)/)).toBeVisible()
+  await expect(page.getByText(/All Restaurants \(\d+\)/)).toBeVisible()
   await expect(page.getByRole('link', { name: /OT-\d+/ }).first()).toBeVisible()
   // A closed row still shows every urgent card, so both read the same open or closed.
   const rows = await page
     .locator('section > h2 > button')
     .evaluateAll((els) => els.map((e) => e.getAttribute('aria-label') ?? ''))
-  const open = rows.reduce((n, label) => n + Number(label.match(/, (\d+) open/)?.[1] ?? 0), 0)
+  const open = rows.reduce((n, label) => n + Number(label.match(/, (\d+) tickets?/)?.[1] ?? 0), 0)
   const urgent = (await page.getByRole('link', { name: /OT-\d+/ }).allTextContents()).filter((t) =>
     t.includes('URGENT'),
   ).length

@@ -32,7 +32,7 @@ test('leadership reads the directory and a contractor, and can change neither', 
   await expect(page.getByText(/^Spend · \d{4}$/)).toBeVisible()
   // Nothing adds, picks a restaurant or looks after trades.
   await expect(page.getByRole('link', { name: 'Add contractor' })).toHaveCount(0)
-  await expect(page.getByRole('button', { name: /All restaurants/ })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /All Restaurants/ })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'More options for contractors' })).toHaveCount(0)
   await expect(page.getByRole('link', { name: 'Call Coldline Refrigeration' })).toHaveAttribute('href', /^tel:/)
   await shot(page, testInfo, 'directory')
@@ -92,7 +92,7 @@ test('the Invoices tab lists every restaurant’s visits, each opening its recor
   await page.getByRole('navigation', { name: 'Contractors' }).getByRole('link', { name: 'Invoices' }).click()
   await expect(page).toHaveURL(/\/lead\/contractors\/invoices$/)
   await expect(page.getByText('READ-ONLY VIEW')).toHaveCount(0)
-  await expect(page.getByRole('button', { name: /All restaurants/ })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /All Restaurants/ })).toHaveCount(0)
   await expect(page.getByRole('button', { name: /^Missing · \d+$/ })).toBeVisible()
   await shot(page, testInfo, 'invoices')
 

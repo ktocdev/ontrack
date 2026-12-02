@@ -43,17 +43,17 @@ export function RestaurantPicker({
         <DropdownMenu.Trigger asChild>
           <Chip
             selected={!!selected}
-            aria-label={`Restaurant: ${selected ? selected.name : 'All restaurants'}`}
+            aria-label={`Restaurant: ${selected ? selected.name : 'All Restaurants'}`}
             className="inline-flex max-w-[60vw] items-center gap-1.5"
           >
             {selected && <RestaurantSquare color={selected.color} />}
-            <span className="truncate">{selected ? selected.name : 'All restaurants'}</span>
+            <span className="truncate">{selected ? selected.name : 'All Restaurants'}</span>
           </Chip>
         </DropdownMenu.Trigger>
       ) : (
         <DropdownMenu.Trigger className="flex min-h-tap min-w-0 items-center gap-1.5 text-14 font-semibold text-text outline-none">
           {selected ? <RestaurantSquare color={selected.color} /> : <AllRestaurantsSquare colors={colors} />}
-          <span className="truncate">{selected ? selected.name : `All restaurants (${restaurants.length})`}</span>
+          <span className="truncate">{selected ? selected.name : `All Restaurants (${restaurants.length})`}</span>
           <IconChevronDown size={16} className="flex-none" />
         </DropdownMenu.Trigger>
       )}
@@ -71,7 +71,7 @@ export function RestaurantPicker({
             <DropdownMenu.RadioItem value={ALL} className={MENU_OPTION}>
               <AllRestaurantsSquare colors={colors} className="mx-px" />
               <span className="flex min-w-0 flex-1 flex-col gap-px">
-                <span className="font-semibold">All restaurants</span>
+                <span className="font-semibold">All Restaurants</span>
                 <span className="text-12 font-normal text-text-muted">{restaurants.length} restaurants</span>
               </span>
               <DropdownMenu.ItemIndicator>

@@ -40,12 +40,12 @@ test('the admin reads every restaurant’s tickets and a ticket, and can change 
   await page.getByText('Clear search', { exact: true }).click()
 
   // The restaurant chip narrows the list.
-  await page.getByRole('button', { name: 'Restaurant: All restaurants' }).click()
+  await page.getByRole('button', { name: 'Restaurant: All Restaurants' }).click()
   await page.getByRole('menuitemradio', { name: 'Porter' }).click()
   await expect(page.getByRole('button', { name: 'Restaurant: Porter' })).toBeVisible()
   await expect(card).toHaveCount(0)
   await page.getByRole('button', { name: 'Restaurant: Porter' }).click()
-  await page.getByRole('menuitemradio', { name: /^All restaurants/ }).click()
+  await page.getByRole('menuitemradio', { name: /^All Restaurants/ }).click()
 
   // The ticket, read-only: no way to write, no internal note, and its visit opens nothing.
   await card.click()

@@ -9,14 +9,15 @@ import { signIn } from './helpers'
 
 const BERT_ID = '22222222-2222-4222-8222-000000000003'
 
-/** The restaurants' rows on the dashboard, in order, as their labels ("Porter, 3 open, 1 urgent"). */
+/** The restaurants' rows on the dashboard, in order, as their labels ("Porter, 3 tickets, 1 urgent"). */
 const rowLabels = (page: Page) =>
   page.locator('section > h2 > button').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label') ?? ''))
 const labels = async (page: Page) => (await rowLabels(page)).map((l) => l.split(', ')[0])
-const count = (label: string, what: 'open' | 'urgent') => Number(label.match(new RegExp(`, (\\d+) ${what}`))?.[1] ?? 0)
+const count = (label: string, what: 'tickets' | 'urgent') =>
+  Number(label.match(new RegExp(`, (\\d+) ${what === 'tickets' ? 'tickets?' : what}`))?.[1] ?? 0)
 
 async function dashboard(page: Page) {
-  await expect(page.getByRole('button', { name: /^Porter, \d+ open/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Porter, \d+ tickets?/ })).toBeVisible()
 }
 
 async function openSheet(page: Page) {
@@ -39,7 +40,7 @@ test('Most urgent to begin with, and Ticket count is remembered', async ({ page 
   await expect(sheet.getByRole('radio', { name: /Ticket count/ })).toHaveAttribute('aria-checked', 'true')
   await sheet.getByRole('button', { name: 'Done' }).click()
   await expect(sheet).toHaveCount(0)
-  const open = (await rowLabels(page)).map((l) => count(l, 'open'))
+  const open = (await rowLabels(page)).map((l) => count(l, 'tickets'))
   expect(open).toEqual([...open].sort((a, b) => b - a))
 
   await page.reload()
@@ -86,7 +87,7 @@ test('dragging a handle in Custom order changes the dashboard’s order, the pic
   await dashboard(page)
   expect((await labels(page))[0]).toBe('Porter')
 
-  await page.getByRole('button', { name: /All restaurants \(\d+\)/ }).click()
+  await page.getByRole('button', { name: /All Restaurants \(\d+\)/ }).click()
   await expect(page.getByRole('menuitemradio').nth(1)).toContainText('Porter')
 })
 

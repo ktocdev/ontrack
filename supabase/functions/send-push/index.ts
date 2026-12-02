@@ -17,7 +17,7 @@ const BATCH = 20
 const MAX_BATCHES = 5
 
 const STATUS: Record<string, string> = {
-  open: 'Open',
+  open: 'Not started',
   in_progress: 'In progress',
   waiting_parts: 'Waiting on parts',
   scheduled: 'Scheduled',

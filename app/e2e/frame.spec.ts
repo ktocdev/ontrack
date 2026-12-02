@@ -44,7 +44,7 @@ test.describe('role shells', () => {
     await signInAs(page, 'ops')
     await expect(page).toHaveURL(/\/ops$/)
     await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible()
-    await expect(page.getByText('All restaurants (4)')).toBeVisible()
+    await expect(page.getByText('All Restaurants (4)')).toBeVisible()
     const nav = page.getByRole('navigation', { name: 'Operations' })
     await expect(nav.getByRole('link')).toHaveText(['Dashboard', 'Walkthroughs', 'Equipment', 'Contractors'])
   })
