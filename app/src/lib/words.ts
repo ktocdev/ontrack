@@ -8,6 +8,17 @@ export function firstName(name: string | null | undefined) {
   return name?.trim().split(/\s+/)[0] || undefined
 }
 
+/**
+ * A home screen's greeting (the depth round): "Good morning, Maya" before noon, afternoon
+ * until 5, evening after; with no name, just "Good morning".
+ */
+export function greeting(name: string | null | undefined, now = new Date()) {
+  const h = now.getHours()
+  const part = h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'
+  const first = firstName(name)
+  return first ? `Good ${part}, ${first}` : `Good ${part}`
+}
+
 /** A day as the lists write it: "Nov 18". */
 export function shortDay(at: string | Date) {
   return new Date(at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
