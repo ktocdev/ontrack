@@ -79,11 +79,11 @@ test('In progress puts you on it, and back to Open takes you off, on the dashboa
   await expect(statusButton(page)).toContainText('In progress')
   await expect(onIt(page)).toContainText('You')
 
-  await pick(page, 'Open')
+  await pick(page, 'Not started')
   await expect(onIt(page)).toContainText('Nobody yet')
   await page.getByRole('link', { name: 'Back to dashboard' }).click()
   await openRestaurants(page)
-  await expect(page.getByRole('link', { name: /OT-1047/ })).toContainText('Open')
+  await expect(page.getByRole('link', { name: /OT-1047/ })).toContainText('Not started')
 })
 
 test('Scheduled asks for a date, and Cancel changes nothing', async ({ page }, testInfo) => {
@@ -95,7 +95,7 @@ test('Scheduled asks for a date, and Cancel changes nothing', async ({ page }, t
   await page.waitForTimeout(300)
   await testInfo.attach('schedule', { body: await page.screenshot(), contentType: 'image/png' })
   await sheet.getByRole('button', { name: 'Cancel' }).click()
-  await expect(statusButton(page)).toContainText('Open')
+  await expect(statusButton(page)).toContainText('Not started')
 
   await pick(page, 'Scheduled')
   await sheet.getByLabel('Date').fill('2030-03-12')
@@ -129,7 +129,7 @@ test('a failed change says so and leaves the status', async ({ page }) => {
   )
   await pick(page, 'In progress')
   await expect(page.getByRole('status').filter({ hasText: 'Couldn’t change that.' })).toBeVisible()
-  await expect(statusButton(page)).toContainText('Open')
+  await expect(statusButton(page)).toContainText('Not started')
 })
 
 test('a closed ticket has no controls, and a ticket that isn’t there says so', async ({ page }) => {

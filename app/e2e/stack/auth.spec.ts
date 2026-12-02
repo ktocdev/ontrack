@@ -11,7 +11,7 @@ test('ops lands on the dashboard with every restaurant', async ({ page }) => {
   await signIn(page, 'bert.velilla@example.com')
   await expect(page).toHaveURL(/\/ops$/)
   // The count grows as other tests add restaurants to the shared database.
-  await expect(page.getByText(/All restaurants \(\d+\)/)).toBeVisible()
+  await expect(page.getByText(/All Restaurants \(\d+\)/)).toBeVisible()
 })
 
 const signInForm = async (page: Page) => {

@@ -80,7 +80,7 @@ test('an empty month says so, then opens the month before with its total and cos
 
 test('the picker narrows the months and the tickets', async ({ page }) => {
   await openWithEmptyMonth(page)
-  await page.getByRole('button', { name: /All restaurants \(\d+\)/ }).click()
+  await page.getByRole('button', { name: /All Restaurants \(\d+\)/ }).click()
   await page.getByRole('menuitemradio', { name: 'Porter' }).click()
   await page.getByRole('button', { name: /^See October.* · 3 closed$/ }).click()
   await expect(page.getByRole('region', { name: /^October/ }).getByRole('link')).toHaveCount(3)

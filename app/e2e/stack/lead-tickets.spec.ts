@@ -17,10 +17,11 @@ async function figure(page: Page, label: string) {
   return Number((await link.innerText()).match(/\d+/)![0])
 }
 
-/** The restaurants' rows in order, as "Porter, 3 open, 1 urgent". */
+/** The restaurants' rows in order, as "Porter, 3 tickets, 1 urgent". */
 const rows = (page: Page) =>
   page.locator('section > h2 > button').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label') ?? ''))
-const count = (label: string, what: 'open' | 'urgent') => Number(label.match(new RegExp(`, (\\d+) ${what}`))?.[1] ?? 0)
+const count = (label: string, what: 'tickets' | 'urgent') =>
+  Number(label.match(new RegExp(`, (\\d+) ${what === 'tickets' ? 'tickets?' : what}`))?.[1] ?? 0)
 
 test('Open tickets and Urgent open the tickets behind them, in a panel per restaurant', async ({ page }, testInfo) => {
   await signIn(page, LEE)
@@ -38,9 +39,9 @@ test('Open tickets and Urgent open the tickets behind them, in a panel per resta
     page.getByRole('navigation', { name: 'Leadership' }).getByRole('link', { name: 'Overview' }),
   ).toHaveAttribute('aria-current', 'page')
   await expect(page.getByRole('radio', { name: `All open · ${open}` })).toHaveAttribute('aria-checked', 'true')
-  await expect(page.getByRole('button', { name: /^Porter, \d+ open/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Porter, \d+ tickets?/ })).toBeVisible()
   const all = await rows(page)
-  expect(all.reduce((n, l) => n + count(l, 'open'), 0)).toBe(open)
+  expect(all.reduce((n, l) => n + count(l, 'tickets'), 0)).toBe(open)
   // Every panel starts open, so every card shows.
   await expect(page.getByRole('link', { name: /OT-\d+/ })).toHaveCount(open)
   await testInfo.attach('open tickets', { body: await page.screenshot(), contentType: 'image/png' })
@@ -67,11 +68,11 @@ test('Open tickets and Urgent open the tickets behind them, in a panel per resta
   await sheet.getByRole('radio', { name: /Ticket count/ }).click()
   await expect(sheet.getByRole('radiogroup', { name: 'Show first' })).toBeVisible()
   await sheet.getByRole('button', { name: 'Done' }).click()
-  const counts = (await rows(page)).map((l) => count(l, 'open'))
+  const counts = (await rows(page)).map((l) => count(l, 'tickets'))
   expect(counts).toEqual([...counts].sort((a, b) => b - a))
 
   // A panel closes on a tap, keeping its urgent tickets; a card opens the ticket.
-  const porter = page.getByRole('button', { name: /^Porter, \d+ open/ })
+  const porter = page.getByRole('button', { name: /^Porter, \d+ tickets?/ })
   await porter.click()
   await expect(porter).toHaveAttribute('aria-expanded', 'false')
   await page

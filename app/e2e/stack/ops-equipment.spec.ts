@@ -131,7 +131,7 @@ test('the filter sheet narrows by area and type, opens the types picked, and eac
 
 test('the picker narrows the list to one restaurant', async ({ page }) => {
   await openEquipment(page)
-  await page.getByRole('button', { name: /All restaurants \(\d+\)/ }).click()
+  await page.getByRole('button', { name: /All Restaurants \(\d+\)/ }).click()
   await expect(page.getByText('Show equipment for')).toBeVisible()
   await page.getByRole('menuitemradio', { name: 'Porter' }).click()
 

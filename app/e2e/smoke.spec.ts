@@ -70,7 +70,7 @@ test.describe('foundation', () => {
   test('every status pill renders', async ({ page }) => {
     await page.goto('/kit')
     const pills = page.getByTestId('pills').locator('span')
-    await expect(pills.filter({ hasText: 'Open' }).first()).toBeVisible()
+    await expect(pills.filter({ hasText: 'Not started' }).first()).toBeVisible()
     await expect(pills.filter({ hasText: 'Waiting on parts' })).toBeVisible()
     await expect(pills.filter({ hasText: 'Reopened' })).toBeVisible()
     await expect(pills.filter({ hasText: 'Fixed' })).toBeVisible()

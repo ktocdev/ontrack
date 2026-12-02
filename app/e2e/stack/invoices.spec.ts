@@ -15,7 +15,7 @@ async function openInvoices(page: Page, restaurant: string) {
   await page.getByRole('navigation', { name: 'Operations' }).getByRole('link', { name: 'Contractors' }).click()
   await page.getByRole('navigation', { name: 'Contractors' }).getByRole('link', { name: 'Invoices' }).click()
   await expect(page).toHaveURL(/\/ops\/contractors\/invoices$/)
-  await page.getByRole('button', { name: /All restaurants \(\d+\)/ }).click()
+  await page.getByRole('button', { name: /All Restaurants \(\d+\)/ }).click()
   await page.getByRole('menuitemradio', { name: restaurant }).click()
 }
 const rows = (page: Page) => page.getByRole('link', { name: /\$[\d,]+\.\d{2}/ })

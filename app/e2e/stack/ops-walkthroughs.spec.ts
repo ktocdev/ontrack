@@ -54,14 +54,14 @@ test('Ops sees each restaurant’s month and the last six, a month at a time, by
 
   // The picker narrows it to one restaurant, and the address keeps the month.
   try {
-    await page.getByRole('button', { name: /All restaurants \(\d+\)/ }).click()
+    await page.getByRole('button', { name: /All Restaurants \(\d+\)/ }).click()
     await page.getByRole('menuitemradio', { name: 'Porter' }).click()
     await expect(page.getByText(/^1 of 1 submitted$/)).toBeVisible()
     await expect(page.getByRole('img', { name: /^Federale’s/ })).toHaveCount(0)
     await expect(page.getByRole('img', { name: 'Porter, August: Missed' })).toBeVisible()
   } finally {
     await page.getByRole('button', { name: 'Porter', exact: true }).click()
-    await page.getByRole('menuitemradio', { name: /^All restaurants/ }).click()
+    await page.getByRole('menuitemradio', { name: /^All Restaurants/ }).click()
   }
 
   // A row opens that restaurant's walkthrough (OT-130 builds it), and Back returns to the month.

@@ -20,10 +20,10 @@ const tradeChip = (scope: Locator, name: string) =>
 
 async function pickRestaurant(page: Page, name: string | null) {
   await page
-    .getByRole('button', { name: /All restaurants \(\d+\)|^Porter$|^Federale/ })
+    .getByRole('button', { name: /All Restaurants \(\d+\)|^Porter$|^Federale/ })
     .first()
     .click()
-  await page.getByRole('menuitemradio', { name: name ?? /^All restaurants/ }).click()
+  await page.getByRole('menuitemradio', { name: name ?? /^All Restaurants/ }).click()
 }
 
 test('a card opens the contractor: trades, call and email, this year, details, visits and invoices', async ({

@@ -8,7 +8,7 @@ import { IconChevronDown } from './icons'
  * (`surface-well`, `shadow-well`); the restaurant's color is its square only.
  *
  * The heading is one button in three parts: the name row (the square, the name and the
- * chevron), a divider and the count row ("6 open" and an URGENT badge). Closed, the rows swap
+ * chevron), a divider and the count row ("6 tickets" and an URGENT badge). Closed, the rows swap
  * depth, the name row lifted and the count row pressed in, through the `heading-closed-*`
  * tokens, set per theme. Open, the divider and the counts hide, the name row is pressed in
  * and the tickets follow it on its background. Closed, it still shows its `pinned` items
@@ -39,6 +39,8 @@ export function RestaurantGroup({
 }) {
   const listId = useId()
   const closed = !!onToggle && !open
+  // Every ticket that isn't closed, whatever its status (OT-187), so not "open".
+  const tickets = `${openCount} ${openCount === 1 ? 'ticket' : 'tickets'}`
   const shown = closed ? items.filter((i) => i.pinned) : items
 
   const nameRow = (
@@ -71,7 +73,7 @@ export function RestaurantGroup({
         className="flex min-h-[60px] w-full items-center gap-3 bg-[color:var(--heading-closed-count-bg)] p-4 shadow-heading-closed-count"
         style={shown.length === 0 ? { borderRadius: `0 0 ${INNER} ${INNER}` } : undefined}
       >
-        <span className="text-20 leading-[1.25] font-semibold whitespace-nowrap text-text">{openCount} open</span>
+        <span className="text-20 leading-[1.25] font-semibold whitespace-nowrap text-text">{tickets}</span>
         {urgentCount > 0 && (
           <span className="ml-auto rounded-chip bg-urgent px-2.5 py-[5px] text-14 leading-[1.2] font-bold tracking-[0.04em] whitespace-nowrap text-white uppercase shadow-badge">
             {urgentCount} urgent
@@ -93,7 +95,7 @@ export function RestaurantGroup({
             type="button"
             aria-expanded={open}
             aria-controls={listId}
-            aria-label={`${name}, ${openCount} open${urgentCount > 0 ? `, ${urgentCount} urgent` : ''}`}
+            aria-label={`${name}, ${tickets}${urgentCount > 0 ? `, ${urgentCount} urgent` : ''}`}
             onClick={onToggle}
             className="flex flex-1 flex-col text-left"
             style={{ borderRadius: INNER }}

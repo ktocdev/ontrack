@@ -70,7 +70,7 @@ test('a trade chip narrows the list, and the order switches to highest spend', a
 
 test('the picker scopes the spend: at Porter, Hobart has its visit and Coldline none', async ({ page }) => {
   await open(page)
-  await page.getByRole('button', { name: /All restaurants \(\d+\)/ }).click()
+  await page.getByRole('button', { name: /All Restaurants \(\d+\)/ }).click()
   await page.getByRole('menuitemradio', { name: 'Porter' }).click()
   await expect(card(page, 'Hobart Service')).toContainText('$640')
   await expect(card(page, 'Hobart Service')).toContainText('1 visit · last Oct 11, 2026')
@@ -78,7 +78,7 @@ test('the picker scopes the spend: at Porter, Hobart has its visit and Coldline 
   // Everyone is still listed: contractors are the group's.
   await expect(card(page, 'Pipeworks Plumbing')).toBeVisible()
   await page.getByRole('button', { name: 'Porter', exact: true }).click()
-  await page.getByRole('menuitemradio', { name: /^All restaurants/ }).click()
+  await page.getByRole('menuitemradio', { name: /^All Restaurants/ }).click()
 })
 
 test('search finds a company, contact or trade, and says so when nothing matches', async ({ page }, testInfo) => {
