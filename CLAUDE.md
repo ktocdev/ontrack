@@ -183,6 +183,7 @@ The plan's After Phase 8 · Dashboard depth section says what ships, one PR each
 | OT-185 | Header (greeting, lifted ⋯ and avatar, acrylic grid) and the lifted tab bar |
 | OT-186 | Design system re-synced from `main`; its README's rules |
 | OT-187 | "6 tickets" on a restaurant's count; the Open status renamed Not started |
+| OT-188 | Security and code quality pass over the round, after OT-186; `handoff/feedback-dec-1/audit.md` |
 
 ## Second round of feedback after Phase 8, for the record
 

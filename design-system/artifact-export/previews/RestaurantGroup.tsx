@@ -1,4 +1,4 @@
-// @card RestaurantGroup Tickets 570
+// @card RestaurantGroup Tickets 780
 import React, { useState } from 'react'
 import { OpsTicketCard, RestaurantGroup } from 'ontrack'
 import { mount, R } from './_shared'

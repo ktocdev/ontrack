@@ -31,7 +31,7 @@ const C = {
     'A ticket status as a pill with an icon, so it reads without color; tags mark what a ticket is and badges count.',
     'Wherever a status shows. `UrgentTag` for an urgent ticket only, `WalkthroughTag` for one from a walkthrough, `RoleTag` for a role or job title, `CountBadge` and `TabAlert` for counts.',
     [
-      'Use the status pill wherever a status is shown, so its icon and color always agree.',
+      'Use the status pill wherever a status is shown, so its icon and color always agree; the `open` status reads Not started.',
       'Give a TabAlert a label that says what the number counts.',
     ],
     [
@@ -45,7 +45,7 @@ const C = {
     'Every place a restaurant is named. The color is data from the database, passed in as `color`.',
     [
       "Pass the restaurant's own color; the name stays `text-body`.",
-      'Use `AllRestaurantsSquare` for "All restaurants".',
+      'Use `AllRestaurantsSquare` for "All Restaurants", the picker\'s one title-case label.',
     ],
     ['Color the name itself.', 'Write a restaurant or group name in code.'],
   ],
@@ -260,10 +260,16 @@ const C = {
   ],
   RestaurantGroup: [
     'RestaurantGroup',
-    "A restaurant's row on the dashboard, with its open and urgent counts, in one panel tinted with the restaurant's own color; closed, it still shows its urgent tickets.",
-    "The Ops dashboard and leadership's Open and Urgent lists. The tint mixes the restaurant's color into the page by `--restaurant-panel-mix` (stronger in dark).",
-    ['Pass urgent tickets as `pinned` so they show while closed.'],
-    ['Add a hex for a restaurant; its color is data.'],
+    'A restaurant\'s open work on the dashboard: a neutral panel pressed into the page, headed by its name, a divider and its count ("6 tickets", with an URGENT badge); closed, the name lifts and the count presses in, and its urgent tickets still show.',
+    "The Ops dashboard and leadership's Open and Urgent lists. The panel is `surface-well` with `shadow-well`; the heading's depth comes from the `heading-closed-*` tokens and `--heading-depth`, set per theme, and the ticket cards inside take `radius-ticket`.",
+    [
+      'Pass urgent tickets as `pinned` so they show while closed.',
+      "Let the restaurant's square carry its color; the panel stays neutral.",
+    ],
+    [
+      'Add a hex for a restaurant; its color is data.',
+      'Tint the panel or write shadow numbers into it; change a depth dial instead.',
+    ],
   ],
   ClosedTicketRow: [
     'ClosedTicketRow',
