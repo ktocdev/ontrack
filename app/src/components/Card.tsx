@@ -16,19 +16,24 @@ import { IconChevronDown } from './icons'
  */
 
 // flex-none: inside a scrolling flex column an overflow-hidden card would otherwise shrink and clip its rows.
-const CARD = 'flex-none rounded-card border border-border bg-surface text-text'
+const SURFACE = 'flex-none border border-border bg-surface text-text'
+const CARD = `${SURFACE} rounded-card`
 
 /**
  * A ticket card lifts off what it sits on (the depth round, handoff/feedback-dec-1): shadow-lift
  * and a faint sheen. Its corners are --ticket-radius where a panel sets it (radius-ticket in a
- * restaurant's panel), else radius-card.
+ * restaurant's panel), else radius-card, so it takes no radius-card to override.
  */
-export const LIFTED_TICKET =
-  'shadow-lift bg-[image:var(--sheen-lift)] rounded-[var(--ticket-radius,var(--radius-card))]!'
+const LIFTED = `${SURFACE} rounded-[var(--ticket-radius,var(--radius-card))] bg-[image:var(--sheen-lift)] shadow-lift`
 
-export function Card({ className = '', children, ...rest }: HTMLAttributes<HTMLDivElement>) {
+type Lift = {
+  /** A ticket card: lifted, with the panel's ticket radius. */
+  lifted?: boolean
+}
+
+export function Card({ lifted = false, className = '', children, ...rest }: HTMLAttributes<HTMLDivElement> & Lift) {
   return (
-    <div className={`${CARD} ${className}`} {...rest}>
+    <div className={`${lifted ? LIFTED : CARD} ${className}`} {...rest}>
       {children}
     </div>
   )
@@ -38,12 +43,12 @@ export function Card({ className = '', children, ...rest }: HTMLAttributes<HTMLD
 const OPEN_CARD = 'border-brand hover:border-brand'
 const OPEN_ROW = 'bg-brand-tint-faint'
 
-export function CardLink({ className = '', children, ...rest }: LinkProps) {
+export function CardLink({ lifted = false, className = '', children, ...rest }: LinkProps & Lift) {
   const open = useOpenInPane(typeof rest.to === 'string' ? rest.to : undefined)
   return (
     <Link
       aria-current={open ? 'page' : undefined}
-      className={`${CARD} block transition-colors hover:border-border-muted active:bg-surface-hover active:duration-0 ${open ? OPEN_CARD : ''} ${className}`}
+      className={`${lifted ? LIFTED : CARD} block transition-colors hover:border-border-muted active:bg-surface-hover active:duration-0 ${open ? OPEN_CARD : ''} ${className}`}
       {...rest}
     >
       {children}
