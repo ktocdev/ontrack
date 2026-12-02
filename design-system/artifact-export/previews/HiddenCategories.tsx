@@ -5,6 +5,13 @@ import { mount } from './_shared'
 
 function Demo() {
   const [showAll, setShowAll] = useState(false)
-  return <HiddenCategories count={3} showAll={showAll} onShowAll={setShowAll} />
+  return (
+    <HiddenCategories
+      count={3}
+      names={{ areas: ['IT'], categories: ['Plumbing', 'Bar'] }}
+      showAll={showAll}
+      onShowAll={setShowAll}
+    />
+  )
 }
 mount(<Demo />)
