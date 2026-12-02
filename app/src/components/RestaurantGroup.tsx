@@ -19,6 +19,13 @@ export type GroupItem = { key: string; node: ReactNode; pinned?: boolean }
 
 const INNER = 'calc(var(--radius-group) - 1px)'
 
+/** The inner radius on a part's top corners, bottom corners, or both. */
+function corners(top: boolean, bottom: boolean): CSSProperties {
+  const t = top ? INNER : '0'
+  const b = bottom ? INNER : '0'
+  return { borderRadius: `${t} ${t} ${b} ${b}` }
+}
+
 export function RestaurantGroup({
   name,
   color,
@@ -42,6 +49,9 @@ export function RestaurantGroup({
   // Every ticket that isn't closed, whatever its status (OT-187), so not "open".
   const tickets = `${openCount} ${openCount === 1 ? 'ticket' : 'tickets'}`
   const shown = closed ? items.filter((i) => i.pinned) : items
+  // Whichever part comes last in the panel takes its bottom corners: the list, else the count
+  // row (closed), else the name row (one restaurant picked, or nothing to show).
+  const last = shown.length > 0 ? 'list' : closed ? 'count' : 'name'
 
   const nameRow = (
     <span
@@ -50,7 +60,7 @@ export function RestaurantGroup({
           ? 'bg-[color:var(--heading-closed-name-bg)] bg-[image:var(--heading-count-bg)] shadow-heading-closed-name'
           : 'bg-[color:var(--heading-name-bg)] shadow-heading-name'
       }`}
-      style={{ borderRadius: `${INNER} ${INNER} 0 0` }}
+      style={corners(true, last === 'name')}
     >
       <RestaurantSquare color={color} size={20} />
       <span className="min-w-0 flex-1 pt-0.5 text-18 leading-[1.2] font-bold tracking-[-0.01em] text-text-secondary">
@@ -71,7 +81,7 @@ export function RestaurantGroup({
       <span aria-hidden="true" className="block h-px w-full bg-border" />
       <span
         className="flex min-h-[60px] w-full items-center gap-3 bg-[color:var(--heading-closed-count-bg)] p-4 shadow-heading-closed-count"
-        style={shown.length === 0 ? { borderRadius: `0 0 ${INNER} ${INNER}` } : undefined}
+        style={corners(false, last === 'count')}
       >
         <span className="text-20 leading-[1.25] font-semibold whitespace-nowrap text-text">{tickets}</span>
         {urgentCount > 0 && (
@@ -94,7 +104,7 @@ export function RestaurantGroup({
           <button
             type="button"
             aria-expanded={open}
-            aria-controls={listId}
+            aria-controls={shown.length > 0 ? listId : undefined}
             aria-label={`${name}, ${tickets}${urgentCount > 0 ? `, ${urgentCount} urgent` : ''}`}
             onClick={onToggle}
             className="flex flex-1 flex-col text-left"
@@ -111,7 +121,7 @@ export function RestaurantGroup({
         <div
           id={listId}
           className={`flex flex-col gap-2 px-2.5 pb-2.5 ${closed ? 'pt-2.5' : 'bg-[color:var(--heading-name-bg)]'}`}
-          style={{ borderRadius: `0 0 ${INNER} ${INNER}`, '--ticket-radius': 'var(--radius-ticket)' } as CSSProperties}
+          style={{ ...corners(false, true), '--ticket-radius': 'var(--radius-ticket)' } as CSSProperties}
         >
           {shown.map((i) => (
             <div key={i.key} className="contents">
