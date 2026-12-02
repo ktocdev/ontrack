@@ -15,8 +15,8 @@ const USAGE = {
   'text-secondary': 'Eyebrows, helper text and figure labels, on `bg` and `surface`.',
   'text-muted': 'Meta lines, ticket numbers, placeholders, on `bg` and `surface`.',
   'text-faint': 'Read-only input text, on `surface-muted`.',
-  'status-open-bg': 'Open pill background, under `status-open-text`.',
-  'status-open-text': 'Open pill text and its hollow-circle icon.',
+  'status-open-bg': 'Not started pill background, under `status-open-text`.',
+  'status-open-text': 'Not started pill text and its hollow-circle icon.',
   'status-progress-bg': 'In progress pill background.',
   'status-progress-text': 'In progress pill text and its pie icon.',
   'status-waiting-bg': 'Waiting on parts pill background.',
@@ -99,7 +99,10 @@ const SPACING = [
   'form-max',
   'list-pane',
 ]
-const SKIP = /^(safe-|swatch-custom|restaurant-panel-)/
+// The depth dials and the heading's layers are inputs to the depth shadows, which are resolved below;
+// a design system file takes the resolved shadows, not the dials.
+const SKIP =
+  /^(safe-|swatch-custom|restaurant-panel-|depth$|heading-depth$|chip-depth$|badge-depth$|shadow-rgb$|shadow-k$|highlight-k$|heading-|sheen-)/
 
 function block(css, start) {
   const i = css.indexOf(start)
@@ -112,11 +115,42 @@ function block(css, start) {
 }
 function decls(body) {
   const out = []
-  for (const line of body.split('\n')) {
+  // Prettier wraps a long value (the depth shadows) over several lines: join them into one.
+  let pending = null
+  for (const raw of body.split('\n')) {
+    let line = raw
+    const ends = /;\s*(\/\*.*\*\/)?\s*$/.test(line)
+    if (pending !== null) {
+      pending += ' ' + line.trim()
+      if (!ends) continue
+      line = pending.replace(/\(\s+/g, '(').replace(/\s+\)/g, ')')
+      pending = null
+    } else if (/^\s*--[a-z0-9-]+:/.test(line) && !ends) {
+      pending = line
+      continue
+    }
     const m = /^\s*--([a-z0-9-]+):\s*([^;]+);\s*(?:\/\*\s*(.*?)\s*\*\/)?/.exec(line)
     if (m) out.push({ name: m[1], value: m[2].trim(), comment: m[3] })
   }
   return out
+}
+
+/**
+ * A depth shadow in one theme, as plain numbers: its var()s replaced from that theme's values, then
+ * every calc() and min() worked out, and rgb(r g b / a) written rgba(r, g, b, a).
+ */
+function concrete(map, v) {
+  for (let k = 0; k < 20 && v.includes('var('); k++) v = v.replace(/var\(--([a-z0-9-]+)\)/g, (_, n) => map[n] ?? '0')
+  for (let k = 0; k < 50 && /(calc|min)\(/.test(v); k++)
+    v = v.replace(/(calc|min)\(([^()]*)\)/g, (_, fn, body) => {
+      const px = body.includes('px')
+      const parts = body.replace(/px/g, '').split(',')
+      if (parts.some((p) => !/^[\d.\s+*\/-]+$/.test(p))) throw new Error(`can't work out ${fn}(${body})`)
+      const nums = parts.map((p) => Function(`return (${p})`)())
+      const n = fn === 'min' ? Math.min(...nums) : nums[0]
+      return `${+n.toFixed(4)}${px ? 'px' : ''}`
+    })
+  return v.replace(/rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)/g, 'rgba($1, $2, $3, $4)')
 }
 const hex = (h) => {
   if (h.startsWith('rgba'))
@@ -180,7 +214,8 @@ export function makeTokens(cssPath) {
     if (d.name.startsWith('radius-'))
       radius.push({ name: d.name, value: d.value, usage: RADIUS[d.name] ?? cap(notes[d.name]) })
     else if (SPACING.includes(d.name)) spacing.push({ name: d.name, value: d.value, usage })
-    else if (d.name.startsWith('shadow-')) shadow.push({ name: d.name, value: { light: d.value, dark: darkV }, usage })
+    else if (d.name.startsWith('shadow-'))
+      shadow.push({ name: d.name, value: { light: concrete(L, d.value), dark: concrete(D, darkV) }, usage })
     else if (isColor(d.value)) {
       const lv = val(L, d.value)
       const dv = val(D, darkV)
@@ -262,7 +297,7 @@ export function makeTokens(cssPath) {
       spacing: { note: 'Layout lengths. Everything else uses Tailwind’s 4px spacing scale.', tokens: spacing },
       radius: { tokens: radius },
       shadow: {
-        note: 'The text color at low alpha in light; black and a little stronger in dark. Cards never take a shadow.',
+        note: "The text color at low alpha in light; black and a little stronger in dark. Containers press in (shadow-well) and what you read or tap lifts (shadow-lift); the depth shadows are worked out here from the app's --depth dials, set per theme.",
         tokens: shadow,
       },
     },
