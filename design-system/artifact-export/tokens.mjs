@@ -102,7 +102,7 @@ const SPACING = [
 // The depth dials and the heading's layers are inputs to the depth shadows, which are resolved below;
 // a design system file takes the resolved shadows, not the dials.
 const SKIP =
-  /^(safe-|swatch-custom|restaurant-panel-|depth$|heading-depth$|chip-depth$|badge-depth$|shadow-rgb$|shadow-k$|highlight-k$|heading-|sheen-)/
+  /^(safe-|swatch-custom|depth$|heading-depth$|chip-depth$|badge-depth$|shadow-rgb$|shadow-k$|highlight-k$|heading-|sheen-)/
 
 function block(css, start) {
   const i = css.indexOf(start)
