@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { signIn, openRestaurants } from './helpers'
+import { openRestaurants, restaurantRows, signIn } from './helpers'
 
 /**
  * Ops · Dashboard against the seed: Bert and Chris cover every restaurant. Other flows
@@ -19,18 +19,14 @@ test('Ops sees the open work under each restaurant, with the details on each car
   // Each restaurant a row with how many are open and how many urgent (OT-168), the most
   // urgent first and then the most open, Sort restaurants' default (OT-173).
   await expect(group(page, 'Federale’s Logan Square')).toBeVisible()
-  const labels = (
-    await page.locator('section > h2 > button').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')))
-  ).map((l) => l!)
-  expect(labels.map((l) => l.split(', ')[0]).sort()).toEqual([
+  const rows = await restaurantRows(page)
+  expect(rows.map((r) => r.name).sort()).toEqual([
     'Federale’s Logan Square',
     'Federale’s West Loop',
     'Porter',
     'Ranalli’s Logan Square',
   ])
-  const weight = (l: string) =>
-    Number(l.match(/, (\d+) urgent/)?.[1] ?? 0) * 1000 + Number(l.match(/, (\d+) tickets?/)?.[1] ?? 0)
-  const weights = labels.map(weight)
+  const weights = rows.map((r) => r.urgent * 1000 + r.tickets)
   expect(weights).toEqual([...weights].sort((x, y) => y - x))
   await expect(page.getByRole('button', { name: /^Porter, \d+ tickets?/ })).toBeVisible()
   await expect(group(page, 'Porter').getByRole('link', { name: /OT-1044/ })).toBeVisible()
@@ -86,7 +82,7 @@ test('each restaurant starts the day closed, showing only its urgent tickets, an
   const shown = await group(page, 'Porter').getByRole('link').count()
   await porter.click()
   await expect(porter).toHaveAttribute('aria-expanded', 'true')
-  const total = Number((await porter.getAttribute('aria-label'))!.match(/(\d+) tickets?/)![1])
+  const total = (await restaurantRows(page)).find((r) => r.name === 'Porter')!.tickets
   await expect(group(page, 'Porter').getByRole('link')).toHaveCount(total)
   expect(total).toBeGreaterThan(shown)
   await page.reload()
