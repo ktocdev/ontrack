@@ -29,7 +29,7 @@ describe("a restaurant's color in CSS", () => {
 
   it('cannot add one through the All Restaurants grid either', () => {
     const { container } = render(<AllRestaurantsSquare colors={[hostile, '#123456']} />)
-    for (const cell of container.querySelectorAll<HTMLElement>('.restaurant-square-sm')) {
+    for (const cell of container.querySelectorAll<HTMLElement>('.restaurant-square')) {
       expect(cell.style.getPropertyValue('background')).toBe('')
       expect(cell.style.width).toBe('')
     }
